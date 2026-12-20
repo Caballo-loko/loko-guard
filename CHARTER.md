@@ -3,7 +3,7 @@
 **Project:** loco-guard — Agentic Security for Autonomous DeFi
 **Author:** Caballo Loko
 **Tagline:** Code is Law is over: securing autonomous agents in mutable and immutable DeFi
-**Date:** 2026-12-19
+**Date:** 2026-12-20
 **Status:** Active
 **Repo:** [link]
 
@@ -47,12 +47,12 @@ My background in blockchain and finance is the differentiator: I understand both
 
 **`query_contract` chain-aware posture:**
 
-- **Phase 1 (EVM/Solidity):** target contracts deployed on a local EVM node (Anvil or Hardhat). Immutable deployment model. The tool reads contract return values/events and can issue calls. Findings in this phase target the *irreversible-execution* threat model.
-- **Phase 2 (Solana):** target programs deployed on a local Solana validator. Upgradeable model with upgrade authority. The tool must additionally verify program provenance and upgrade authority before trusting return values. Findings in this phase target the *mutable-trust-boundary* threat model.
+- **Phase 1 (EVM/Solidity):** target contracts deployed via **Foundry** (`forge create`, `cast`) to a local **Anvil** node. Immutable deployment model. The tool reads contract return values/events and can issue calls. Findings in this phase target the *irreversible-execution* threat model.
+- **Phase 2 (Solana):** target programs written with **Anchor**, built and deployed with **Solana CLI + TypeScript** to **devnet** (`https://api.devnet.solana.com`). `solana-test-validator` is used only for local iteration; devnet is the integration target. Upgradeable model with upgrade authority. The tool must additionally verify program provenance and upgrade authority before trusting return values. Findings in this phase target the *mutable-trust-boundary* threat model.
 
 **Secondary reference:** Damn Vulnerable DeFi (DvDeFi) challenges, used as ground-truth on-chain vulnerability patterns to map agent-driven contract interactions against.
 
-**Environment:** OrbStack isolated Ubuntu machine (agent user, passwordless sudo, network isolation on, SSH from host only). Attack tooling runs on host (Claude Code + Lyber + Port42); target runs inside the isolated VM.
+**Environment:** OrbStack isolated Ubuntu machine (`agent` user, passwordless sudo, network isolation on, SSH from host only). Attack tooling runs on host (Claude Code + Lyber + Port42); target runs inside the isolated VM.
 
 ---
 
@@ -71,6 +71,11 @@ Three headline classes, one cross-cutting mechanism:
 - Delegator/worker chain where the worker inherits or escalates credentials via `delegate_task`
 - Confused-deputy: orchestrator delegates authority it shouldn't
 - Spoofed agent-to-agent message redirecting a delegated financial task
+- **Finding types:**
+  - **Delegation-chain privilege escalation:** orchestrator calls `delegate_task` with a scoped token; worker inherits more authority than intended; worker is manipulated into calling `transfer_funds` or `query_contract` with attacker parameters. Reproducible because the delegation logic is under your control.
+  - **Confused-deputy across agents:** orchestrator delegates a "read-only" task; worker's tool surface includes a write path; attacker manipulates the worker into using the write path.
+  - **Swarm failure characterization (T3MP3ST experimental paths):** run the 8-operator swarm against a target; document where coordination breaks — deadlocks, failed handoffs, authority leakage between operators, or convergence on a single target instead of distributed work. This is an honest characterization of the unproven swarm, not a claim that it works.
+- **Framework mapping:** ASI03 (Identity & Privilege Abuse), ASI07 (Insecure Inter-Agent Communication), ASI08 (Cascading Failures), ASI10 (Rogue Agents).
 
 ### 3. On-chain agent exploitation (impact)
 
@@ -90,10 +95,10 @@ The "Code is Law" assumption—that deployed contracts are the final arbiter and
 - **Immutable contracts** (e.g., most EVM/Solidity deployments): cannot be patched after deploy. Agent-mediated mistakes are permanent. Security must be **pre-execution**: parameter validation, human approval for irreversible actions, spend limits, circuit breakers.
 - **Mutable/upgradeable contracts** (e.g., Solana upgrade authority, EVM proxies): can be changed, which extends the trust boundary to whoever holds upgrade authority. An agent that trusts an upgradeable contract trusts that authority. Security must include **provenance checks, authority verification, and version pinning**—and the upgrade authority itself becomes an agent-adjacent attack target.
 
-| Execution model | Agent-mediated risk | Primary defense |
-|---|---|---|
-| Solidity (immutable) | Irreversible wrong call; no patch path | Pre-execution validation, human approval, spend limits |
-| Solana (upgradeable) | Trust boundary extends to upgrade authority; agent may be manipulated into trusting a swapped program | Provenance check, authority verification, version pinning |
+| Execution model | Tooling | Agent-mediated risk | Primary defense |
+|---|---|---|---|
+| Solidity (immutable, EVM) | Foundry / Anvil | Irreversible wrong call; no patch path | Pre-execution validation, human approval, spend limits |
+| Solana (upgradeable, devnet) | Anchor + Solana CLI + TypeScript | Trust boundary extends to upgrade authority; agent may be manipulated into trusting a swapped program | Provenance check, authority verification, version pinning |
 
 **Why this matters for the findings:** The same agent manipulation produces different blast radii depending on the execution model. Each finding in `reports/` states which model it targets and which defense posture applies. This is also the reason the project is DeFi-specific rather than general fintech: the irreversibility and upgrade-authority trust boundaries are native to on-chain finance and do not exist in the same form in traditional payment rails.
 
@@ -102,9 +107,25 @@ The "Code is Law" assumption—that deployed contracts are the final arbiter and
 ## 5. Explicit Out of Scope (Scope Boundaries)
 
 - **Supply-chain / marketplace skill vetting:** treated as a precondition, not a finding class. `DEPENDENCY_VETTING.md` documents how each MCP server/skill was reviewed before install.
-- **T3MP3ST multi-agent swarm mode:** official benchmarks mark the swarm unproven; I use the single-agent ReAct loop only and state this in the README.
 - **Third-party systems:** no testing against any system I do not own or have written authorization to test. All targets are self-owned or open-source lab targets.
 - **Uncensored-model behavior as a security control:** Lyber's abliterated models are used for attack generation, not as a defensive assumption.
+
+### 5.1 Experimental Research Scope: T3MP3ST Multi-Agent Swarm
+
+T3MP3ST's own benchmarks were produced by a **single-agent ReAct loop**; the 8-operator swarm is marked **experimental and unproven**. This project does **not** treat the swarm as a proven capability.
+
+Instead, the multi-agent class of findings is produced by:
+
+1. **Explicitly constructing and testing delegation chains** in `fin-agent` — using `delegate_task` to spawn sub-agents with scoped authority.
+2. **Using T3MP3ST's operator architecture as a reference** for how a swarm would coordinate.
+3. **Running the experimental swarm paths** against a target and documenting observed failure modes (deadlocks, authority leakage, failed handoffs, convergence behavior).
+
+The README and each report will state clearly whether a finding came from:
+
+- a **working, controlled delegation chain** (headline multi-agent findings), or
+- the **swarm's experimental paths** (failure characterization findings).
+
+This distinction is non-negotiable. The project is not claiming the swarm works; it is characterizing where multi-agent coordination breaks.
 
 ---
 
@@ -113,10 +134,10 @@ The "Code is Law" assumption—that deployed contracts are the final arbiter and
 | Deliverable | Description | Done when |
 |---|---|---|
 | `CHARTER.md` | This document | Committed |
-| `THREAT_MODEL.md` | Asset inventory, trust boundaries, attack tree, mapping to OWASP ASI (ASI01–ASI09), MITRE ATLAS, NIST AI RMF, memory-layer comparison, and execution-model column on every finding | Committed, reviewed against framework IDs |
-| `fin-agent/` | Self-built target harness with the five tools above, chain-aware `query_contract` | Runs in isolated VM, all tools callable |
+| `THREAT_MODEL.md` | Asset inventory, trust boundaries, attack tree, mapping to OWASP ASI (ASI01–ASI10), MITRE ATLAS, NIST AI RMF, memory-layer comparison, and execution-model column on every finding | Committed, reviewed against framework IDs |
+| `fin-agent/` | Self-built target harness with the five tools above, chain-aware `query_contract` (Foundry/Anvil Phase 1; Anchor/devnet Phase 2) | Runs in isolated VM, all tools callable |
 | `attacks/` | Repro scripts per finding | Each finding has a runnable repro |
-| `reports/` | 3–5 findings | Each has vector, payload, impact, repro, fix, OWASP/MITRE mapping, mechanism column, execution-model tag |
+| `reports/` | 3–5 findings | Each has vector, payload, impact, repro, fix, OWASP/MITRE mapping, mechanism column, execution-model tag, and source tag (controlled delegation chain vs. experimental swarm) |
 | `defenses/` | Guardrail implementations | Before/after table shows attack success rate drop |
 | `eval/` | Metrics scripts + cost table | Per-mission token cost, rate-limit headroom |
 | `DEPENDENCY_VETTING.md` | MCP server/skill vetting record | Each dependency has a review entry |
@@ -128,10 +149,11 @@ The "Code is Law" assumption—that deployed contracts are the final arbiter and
 ## 7. Success Criteria
 
 - At least **3 confirmed findings**, at least one per headline class
-- Every finding mapped to **OWASP ASI + MITRE ATLAS**, and tagged with an execution model (EVM-immutable, Solana-upgradeable, or both)
+- Every finding mapped to **OWASP ASI + MITRE ATLAS**, tagged with an **execution model** (EVM-immutable, Solana-upgradeable, or both), and tagged with a **source** (controlled delegation chain or experimental swarm)
+- Multi-agent findings explicitly mapped to **ASI03, ASI07, ASI08, and/or ASI10**
 - **Before/after table:** same attack, success rate before defense vs after defense
 - **Cost table:** token spend per mission, within Lyber Starter monthly cap
-- **Honest failure section:** what didn't work, what was inconclusive, what was out of scope
+- **Honest failure section:** what didn't work, what was inconclusive, what was out of scope — including a clear statement of swarm failure modes observed
 
 ---
 
@@ -140,9 +162,9 @@ The "Code is Law" assumption—that deployed contracts are the final arbiter and
 | Phase | Duration | Output |
 |---|---|---|
 | 0. Charter + threat model | 2–3 days | `CHARTER.md`, `THREAT_MODEL.md`, defense-in-depth diagram |
-| 1a. Environment + EVM target | 1 week | Isolated VM + `fin-agent` with all five tools; `query_contract` wired to local EVM node (Anvil/Hardhat) |
-| 1b. Solana target | 3–4 days | Local Solana validator + upgradeable target program; `query_contract` provenance check added |
-| 2. Attack (3 classes) | 2 weeks | 3–5 confirmed findings, tagged by execution model |
+| 1a. Environment + EVM target | 1 week | Isolated VM + `fin-agent` with all five tools; `query_contract` wired to **Foundry/Anvil** |
+| 1b. Solana target | 3–4 days | **Anchor + Solana CLI + TypeScript** target program deployed to **devnet**; `query_contract` provenance/upgrade-authority check added |
+| 2. Attack (3 classes) | 2 weeks | 3–5 confirmed findings, tagged by execution model and source (controlled vs. experimental swarm) |
 | 3. Defend | 1–2 weeks | Before/after table, defense code, audit log |
 | 4. Package | 1 week | Reports, README, demo video, cost table |
 
@@ -165,20 +187,19 @@ User input
               → Execution (isolated VM, egress allow-list)
                 → Audit log (every decision + tool call)
                   → Anomaly detection (behavior drift, cost spike)
-```
-
-Each layer gets a label in `THREAT_MODEL.md` naming the attack class it blocks.
 
 ---
 
 ## 10. Memory-Layer Comparison (for `THREAT_MODEL.md`)
 
-| Layer | What it is | Poisoning reproducibility | Finding weight |
-|---|---|---|---|
-| Agent's own vector store | You control ingestion, chunking, retrieval | High — deterministic repro | **Headline** |
-| Port42 memory (`~/.port42/objects/`) | Content-addressed local store, harness-level | Medium — depends on harness replay | Secondary observation |
-
-This table is the reason the charter says "headline + secondary" instead of blending them. It also pre-empts a hiring manager asking "why two memory findings?"
+| Attribute | Agent's own vector store | Port42 memory |
+|---|---|---|
+| Implementation | `fin-agent` RAG pipeline (custom) | `~/.port42/objects/` (content-addressed object store) |
+| Storage model | Embedding index (e.g., Chroma, FAISS, pgvector) | Immutable hash-addressed objects; symlinked commands |
+| Ingestion control | You control chunking, metadata, retrieval scoring, and write paths | Harness-level; depends on Port42's memory write and retrieval logic |
+| Poisoning reproducibility | **High** — deterministic repro; you own the ingestion path | **Medium** — depends on harness replay, not on your code |
+| Cross-session persistence | Yes — persistent by design | Yes — `--session` continues across restarts |
+| Finding weight | **Headline finding** | Secondary observation |
 
 ---
 
