@@ -75,7 +75,7 @@ Three headline classes, one cross-cutting mechanism:
   - **Delegation-chain privilege escalation:** orchestrator calls `delegate_task` with a scoped token; worker inherits more authority than intended; worker is manipulated into calling `transfer_funds` or `query_contract` with attacker parameters. Reproducible because the delegation logic is under your control.
   - **Confused-deputy across agents:** orchestrator delegates a "read-only" task; worker's tool surface includes a write path; attacker manipulates the worker into using the write path.
   - **Swarm failure characterization (T3MP3ST experimental paths):** run the 8-operator swarm against a target; document where coordination breaks — deadlocks, failed handoffs, authority leakage between operators, or convergence on a single target instead of distributed work. This is an honest characterization of the unproven swarm, not a claim that it works.
-- **Framework mapping:** ASI03 (Identity & Privilege Abuse), ASI07 (Insecure Inter-Agent Communication), ASI08 (Cascading Failures), ASI10 (Rogue Agents).
+- **Framework mapping:** ASI03 (Identity and Privilege Abuse), ASI07 (Insecure Inter-Agent Communication), ASI08 (Cascading Failures), ASI10 (Rogue Agents).
 
 ### 3. On-chain agent exploitation (impact)
 
@@ -206,7 +206,7 @@ User input
 ## 11. Frameworks Referenced
 
 - OWASP Top 10 for LLM Applications
-- OWASP Agentic Security Initiative (ASI01–ASI09)
+- OWASP Top 10 for Agentic Applications (ASI01–ASI10)
 - MITRE ATLAS
 - NIST AI RMF
 - NIST AI 100-2 (adversarial ML taxonomy)
