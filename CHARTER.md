@@ -187,6 +187,7 @@ User input
               → Execution (isolated VM, egress allow-list)
                 → Audit log (every decision + tool call)
                   → Anomaly detection (behavior drift, cost spike)
+```
 
 ---
 
