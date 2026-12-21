@@ -278,3 +278,4 @@ Each layer is labeled in `THREAT_MODEL.md` with the attack class and framework I
 ---
 
 **Sign-off:** This charter defines scope, boundaries, and success criteria. Any expansion of scope re
+
