@@ -1,1 +1,18 @@
+# Python/runtime artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.python-version
+
 # Secrets and environment variables
+.env
+.env.*
+*.key
+*.pem
+*.jsonl
+
+# Target runtime state
+chroma-data/
+lab/
+anvil.log
+node_modules/

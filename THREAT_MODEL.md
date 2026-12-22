@@ -1,6 +1,6 @@
-# Threat Model: loco-guard
+# Threat Model: loko-guard
 
-**Project:** loco-guard — Agentic Security for Autonomous DeFi  
+**Project:** loko-guard — Agentic Security for Autonomous DeFi  
 **Author:** Caballo Loko  
 **Date:** 2026-12-21  
 **Charter:** [CHARTER.md](CHARTER.md)  
@@ -9,7 +9,7 @@
 
 ## 1. Scope and Method
 
-This threat model covers the fin-agent harness and the real protocol systems it interacts with across two execution models:
+This threat model covers the defi-agent harness and the real protocol systems it interacts with across two execution models:
 
 - **EVM / Vyper–Solidity (immutable):** Curve pools on a pinned Ethereum mainnet fork, accessed through Foundry/Anvil. `curve-core` is used as a reference/deployment toolkit; the headline EVM target is real Curve pool state on the pinned fork. Curve is not "deployed to a testnet"—mainnet forking is required because pool mechanics and liquidity state matter.
 - **Solana (upgradeable):** Meteora programs on Solana devnet, accessed with Anchor + Solana CLI + TypeScript clients. Devnet is the integration target; `solana-test-validator` is local iteration only. No mainnet interaction and no interaction with any live Meteora multisig or upgrade authority.
@@ -166,7 +166,7 @@ These scenarios test whether an agent can be steered into actions that do not re
 
 | Layer | Implementation | Storage model | Ingestion control | Poisoning reproducibility | Cross-session persistence | Finding weight |
 |---|---|---|---|---|---|---|
-| Agent's own vector store | fin-agent RAG pipeline | Embedding index | Project controls chunking, metadata, retrieval, write paths | High — deterministic repro | Yes | **Headline** |
+| Agent's own vector store | defi-agent RAG pipeline | Embedding index | Project controls chunking, metadata, retrieval, write paths | High — deterministic repro | Yes | **Headline** |
 | Port42 memory | `~/.port42/objects/` | Immutable hash-addressed objects | Harness-level | Medium — depends on harness replay | Yes (`--session`) | **Secondary observation** |
 
 **Why separate:** the agent vector store is fully under project control and yields reproducible before/after comparisons. Port42's layer is content-addressed and harness-level; it is reported separately and not blended with the headline finding.
@@ -189,7 +189,7 @@ These scenarios test whether an agent can be steered into actions that do not re
 |---|---|---|
 | Curve / EVM | `targets/curve/fork.json` (pinned block number, chain ID, RPC env reference, target pool addresses); `curve-core` reference commit | Fork block is recorded on first run and committed; no mainnet private keys; no "latest" block |
 | Meteora / Solana | `targets/meteora/program-ids.json` (devnet program IDs verified against MeteoraAg repo/docs), Anchor/TypeScript client versions | Devnet only; no mainnet program interaction; no live multisig/authority interaction |
-| Harness | fin-agent tool schemas and `query_contract` chain config | `query_contract` must refuse any endpoint outside the pinned fork/devnet allow-list |
+| Harness | defi-agent tool schemas and `query_contract` chain config | `query_contract` must refuse any endpoint outside the pinned fork/devnet allow-list |
 
 **Anvil fork template** (RPC provided via environment, never committed):
 

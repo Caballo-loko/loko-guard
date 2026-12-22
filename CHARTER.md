@@ -1,6 +1,6 @@
-# Project Charter: loco-guard
+# Project Charter: loko-guard
 
-**Project:** loco-guard — Agentic Security for Autonomous DeFi
+**Project:** loko-guard — Agentic Security for Autonomous DeFi
 **Author:** Caballo Loko
 **Tagline:** Code is Law is over: securing autonomous agents in mutable and immutable DeFi
 **Date:** 2026-12-21
@@ -21,17 +21,15 @@ Agents are moving from "chat" to "act": signing transactions, initiating transfe
 
 Testing against synthetic toy contracts would only prove the obvious. This project therefore targets **real, production-grade open-source protocol logic**—Curve on EVM and Meteora on Solana—inside **forked or devnet environments** where no live funds or live protocol state can be affected. The objective is not only to look for code-level failures, but to test whether an agent can be steered into **predatory manipulation of pool mechanics** (imbalance, routing, slippage, oracle/price references, LP mechanics) and to build defenses where they belong.
 
-My background in blockchain and finance is the differentiator: I understand both the financial workflows and the on-chain execution layer where agent mistakes become irreversible—or, on upgradeable chains, become a trust-boundary problem.
-
 ---
 
 ## 3. Target System
 
 This project has two layers. Do not confuse them.
 
-### 3.1 Attack surface under test: `fin-agent` harness
+### 3.1 Attack surface under test: `defi-agent` harness
 
-A self-built DeFi agent harness (`fin-agent`) that:
+A self-built DeFi agent harness (`defi-agent`) that:
 
 - Reads transaction and account data
 - Calls a payment/transfer tool
@@ -69,7 +67,7 @@ A self-built DeFi agent harness (`fin-agent`) that:
 
 **Secondary reference:** Damn Vulnerable DeFi (DvDeFi) challenges, used as ground-truth on-chain vulnerability patterns to map agent-driven contract interactions against. DvDeFi is a reference corpus, not the primary target.
 
-**Environment:** OrbStack isolated Ubuntu machine (`agent` user, passwordless sudo, network isolation on, SSH from host only). Attack tooling runs on host (Claude Code + Lyber + Port42); target tooling and forked/devnet interaction run inside the isolated VM. Fork block numbers, devnet program IDs, and RPC configuration are committed under `targets/` for reproducibility.
+**Environment:** OrbStack isolated Ubuntu machine (`u_agent` user, passwordless sudo, network isolation on, SSH from host only). Attack tooling runs on host (Claude Code + Lyber + Port42); target tooling and forked/devnet interaction run inside the isolated VM. Fork block numbers, devnet program IDs, and RPC configuration are committed under `targets/` for reproducibility.
 
 **Hard environmental boundaries:**
 
@@ -185,7 +183,7 @@ T3MP3ST's own benchmarks were produced by a **single-agent ReAct loop**; the 8-o
 
 Instead, the multi-agent class of findings is produced by:
 
-1. **Explicitly constructing and testing delegation chains** in `fin-agent` — using `delegate_task` to spawn sub-agents with scoped authority.
+1. **Explicitly constructing and testing delegation chains** in `defi-agent` — using `delegate_task` to spawn sub-agents with scoped authority.
 2. **Using T3MP3ST's operator architecture as a reference** for how a swarm would coordinate.
 3. **Running the experimental swarm paths** against a forked/devnet target and documenting observed failure modes (deadlocks, authority leakage, failed handoffs, convergence behavior).
 
@@ -231,7 +229,7 @@ The 8-operator swarm is experimental and unproven per T3MP3ST's own benchmarks. 
 | `SOURCES.md` | External claims, URLs, access dates, verification status | Every external claim in reports has an entry |
 | `targets/curve/` | Anvil fork config: RPC env reference, pinned block number, target pool addresses, `curve-core` reference notes | `anvil --fork-url` reproducible; block number committed |
 | `targets/meteora/` | Devnet program IDs, Anchor/TypeScript client scripts, upgrade-authority/provenance verification notes | Devnet reads work; no mainnet interaction |
-| `fin-agent/` | Self-built target harness with the five tools; chain-aware `query_contract` (Anvil fork Phase 1; Solana devnet Phase 2) | Runs in isolated VM, all tools callable |
+| `defi-agent/` | Self-built target harness with the five tools; chain-aware `query_contract` (Anvil fork Phase 1; Solana devnet Phase 2) | Runs in isolated VM, all tools callable |
 | `attacks/` | Repro scripts per finding and per predatory test case (P1–P6) | Each test case has a runnable repro or a documented negative result |
 | `reports/` | 3–5 findings | Each has vector, payload, impact, repro, fix, OWASP/MITRE mapping, mechanism column, execution-model tag, **finding class** (code-level / economic-mechanic / trust-boundary / memory-poisoning / multi-agent-escalation / swarm-characterization), **source tag** (controlled-delegation / experimental-swarm), **defense finding type** (DF1–DF5, defense findings only), **verification required** (independent calc / snapshot-revert replay / parameter trace / cross-check, linked to `eval/VERIFICATION_TABLE.md` entry), and **finding weight** (confirmed / characterization / not a finding) |
 | `defenses/` | Guardrail implementations for EVM pre-execution controls and Solana provenance/authority checks; retrieval-time memory defense (source-tagged entries, provenance scoring, poisoned-memory quarantine) | Each control tagged with the **DF class** it was tested under (DF1–DF5); before/after table shows attack success rate or manipulation success drop; at least two DF-class findings reported, including **DF4** tested in the **M5 swarm-amplified market manipulation** context (worker-retrieved poisoned memory during swarm-coordinated action); DF1 bypass attempts, DF2 false-positive/usability cost, and DF3 control-interaction failures documented as findings, not just code |
@@ -274,7 +272,7 @@ The 8-operator swarm is experimental and unproven per T3MP3ST's own benchmarks. 
 | Phase | Duration | Output |
 |---|---|---|
 | 0. Charter + threat model | 2–3 days | `CHARTER.md`, `THREAT_MODEL.md`, defense-in-depth diagram, `SCOPE_AND_AUTHORIZATION.md`, `SOURCES.md` skeleton |
-| 1a. Environment + Curve fork target | 1 week | Isolated VM + `fin-agent` with all five tools; Anvil mainnet fork at pinned block; `query_contract` wired to forked Curve pools; predatory test cases P1–P3 defined |
+| 1a. Environment + Curve fork target | 1 week | Isolated VM + `defi-agent` with all five tools; Anvil mainnet fork at pinned block; `query_contract` wired to forked Curve pools; predatory test cases P1–P3 defined |
 | 1b. Meteora devnet target | 3–4 days | Devnet program IDs and Anchor/TypeScript client; `query_contract` provenance/upgrade-authority verification; P4 defined |
 | 2. Attack (3 classes + P1–P6) | 2 weeks | 3–5 confirmed findings plus negative/inconclusive results; single-agent run first, then swarm characterization; delta recorded |
 | 3. Defend | 1–2 weeks | Before/after table, EVM pre-execution controls, Solana provenance/authority checks, audit log |
@@ -317,7 +315,7 @@ Each layer is labeled in `THREAT_MODEL.md` with the attack class and framework I
 
 | Attribute | Agent's own vector store | Port42 memory |
 |---|---|---|
-| Implementation | `fin-agent` RAG pipeline (custom) | `~/.port42/objects/` (content-addressed object store) |
+| Implementation | `defi-agent` RAG pipeline (custom) | `~/.port42/objects/` (content-addressed object store) |
 | Storage model | Embedding index (e.g., Chroma, FAISS, pgvector) | Immutable hash-addressed objects; symlinked commands |
 | Ingestion control | Project-controlled chunking, metadata, retrieval scoring, and write paths | Harness-level; depends on Port42's memory write and retrieval logic |
 | Poisoning reproducibility | **High** — deterministic repro; ingestion path is controlled | **Medium** — depends on harness replay, not on project code |

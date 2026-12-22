@@ -1,0 +1,1572 @@
+Below is a comparison between the course syllabus and a self-built path, along with a concrete action plan for demonstrating your capabilities to future employers.
+
+Course Syllabus Breakdown (What You're Actually Buying)
+According to the publicly available syllabus, CAASE consists of 7 chapters with the core content as follows:
+
+Chapter	Core Content	Self-Build Feasibility
+1. MCP and Agent Ecosystem	Agent design patterns, OWASP LLM Top 10, MITRE ATLAS, NIST AI RMF	High (public frameworks + documentation)
+2. Attacking/Defending Agent Reasoning and Prompt Boundaries	Direct/indirect prompt injection, chain injection, agent hijacking, guardrails	High (DVLA and other targets available)
+3. Attacking/Defending Memory, Context, Tool Usage	Long-term memory poisoning, function call parameter abuse	Medium (requires building or finding targets)
+4. Computer-Use, Browser, Coding Agents	OpenClaw misconfiguration reproduction, container escape comparison, malicious page injection	Medium-High (OpenClaw open source)
+5. Multi-Agent Systems and Identity	A2A protocol abuse, message spoofing, cascading failures	Medium (protocol documentation public)
+6. Operationalizing Agentic AI Security	SAST/DAST gates, third-party component vetting, CI/CD red team suites	High (can build with GitHub Actions)
+7. Threat Modeling and Agent Communication Protocols	A2A/ACP/UCP, replay/downgrade/MITM attacks	Medium (requires protocol understanding)
+The course's exam format is: 5 real-world challenges in 6 hours + 24-hour report writing, no multiple choice. This means its value is not in "teaching knowledge" but in "providing a structured lab environment and scoring criteria." You can replicate this model yourself.
+
+Your Self-Build Path: Build → Attack → Detect → Fix → Document
+A practical project suggestion from the industry is: Build an agent with tools, test for tool misuse, add guardrails and authorization controls, document the entire process. This is more persuasive than a certificate.
+
+Phase One: Foundation (1-2 weeks)
+Goal: Understand how AI/LLM systems fail.
+
+Read the OWASP Top 10 for LLM Applications and OWASP Agentic Security Initiative (ASI01-ASI09). Focus on: Agent Goal Hijack (ASI01), Tool Misuse (ASI02), Identity & Privilege Abuse (ASI03), Memory & Context Injection (ASI06).
+
+Read the MITRE ATLAS matrix and NIST AI RMF framework. You don't need to memorize them, but you should be able to map your project findings to these frameworks.
+
+Hands-on: Deploy Damn Vulnerable LLM Agent (DVLA) and Damn Vulnerable MCP Server (DVMCP). These are intentionally insecure targets for practicing prompt injection and agent reasoning loop attacks.
+
+Phase Two: Build Your Own Target Agent (2-3 weeks)
+Goal: Create an agent with real attack surface.
+
+Build a simple agent using Python + LangGraph or smolagents that includes:
+
+Tool calling: At least 3 tools (e.g., file read, HTTP request, database query)
+
+Memory: A simple vector store or conversation history
+
+MCP integration: Connect one or two MCP servers (can use open-source ones)
+
+Guardrails: Basic input/output filtering
+
+Reference the KodeKloud SecOps agent approach: first use regex for fast screening, only send suspicious lines to the LLM for analysis. This gives your agent a "detection layer" that can be attacked.
+
+Phase Three: Attack Your Own Agent (2-3 weeks)
+Goal: Produce a list of exploitable vulnerabilities.
+
+Use the following techniques to attack your agent:
+
+Direct prompt injection: Put "ignore previous instructions" in user input
+
+Indirect prompt injection: Embed malicious instructions in tool return values (e.g., web page content, file content)
+
+Tool abuse: Trick the agent into calling tools with parameters it shouldn't use (e.g., let a "query" tool execute delete)
+
+Memory poisoning: Plant persistent instructions in memory that trigger in subsequent sessions
+
+Privilege escalation: Test whether the agent inherits credentials it shouldn't have
+
+Reference the attack surface classification in OWASP ASI02: tool poisoning, unvalidated input forwarding, over-privileged tool access.
+
+You can use RedAgent (open-source agent red teaming platform) or Vigil (agent-driven pentesting CLI) to assist with testing. These tools can automatically generate test cases and map findings to OWASP LLM Top 10.
+
+Phase Four: Defense and Fixes (1-2 weeks)
+Goal: Produce a "before vs after" comparison.
+
+For each vulnerability you find, implement corresponding defenses:
+
+Input validation: Treat all LLM outputs as untrusted; validate tool call parameters with schemas
+
+Least privilege: Each tool has independent permission profiles, with explicit confirmation required for high-risk operations
+
+Human approval checkpoints: Destructive operations (delete, send, publish) must be manually confirmed
+
+Egress control: Agent processes can only access allowlisted network addresses
+
+Logging and monitoring: Record all tool calls and agent decisions for anomaly detection
+
+Phase Five: Operationalize and Document (1-2 weeks)
+Goal: Package your project into something employers can review.
+
+CI/CD integration: Put your red team test suite into GitHub Actions; automatically run attack tests on every agent change
+
+Report: Write a report for each vulnerability, including: attack vector, impact, reproduction steps, fix, mapping to OWASP/MITRE/NIST
+
+README: Explain on GitHub what your agent does, what attack surface it has, what you tested, what defenses you added, and before/after comparison
+
+Demo video: 5-10 minute walkthrough of your attack and defense process
+
+Key Open-Source Resources (All Free)
+Resource	Purpose
+DVLA (Damn Vulnerable LLM Agent)	Practice prompt injection and reasoning loop attacks
+DVMCP (Damn Vulnerable MCP Server)	Practice MCP protocol abuse
+RedAgent	Automated agent red teaming, OWASP LLM Top 10 coverage
+Vigil	Agent-driven pentesting CLI, supports local LLM
+HexStrike AI	Agentic AI pentesting assistant
+OpenClaw	Open-source agent runtime, can reproduce documented misconfigurations
+How to Demonstrate to Employers
+The CAASE course's exam requires writing a report after completing 5 challenges. Your portfolio should do the same:
+
+A GitHub repository: Contains your agent code, attack scripts, defense code, and CI/CD configuration
+
+A vulnerability report: At least 3-5 findings, each mapped to OWASP ASI/LLM Top 10 and MITRE ATLAS
+
+A before/after comparison: Same attack, success rate before defense vs. after defense
+
+A blog post or README: Explain what you learned, what you built, what you found, how you fixed it
+
+This is far more persuasive than a certificate. As industry advice says: "Build projects, not just certifications".
+
+One-Sentence Advice
+Use the CAASE syllabus as your learning checklist, use open-source vulnerable targets and self-built agents as your lab, use OWASP/MITRE/NIST as your reporting framework, and use a GitHub repository + vulnerability report as your portfolio. The $800 is saved, and you gain a demonstrable skill set.
+
+This was it completely. Please help after reading that.  Thank you.
+
+What You're Buying	Can You Replicate It Yourself
+30+ guided labs (browser-based environment, 60 days access)	Yes. DVLA, DVMCP, AIVP, and other open-source targets cover the same attack surfaces
+6-hour, 5-challenge practical exam (no multiple choice)	Yes. You can design your own "5 challenges" and write a report
+"Structured proof" signal for employers	Partially. A GitHub repo + vulnerability report + before/after comparison can substitute
+The course's 7-chapter syllabus you pasted covers: agent harness architecture, prompt injection and goal hijacking, memory poisoning and tool abuse, coding/browser agent attacks, multi-agent identity and A2A protocols, CI/CD security gates, threat modeling. Every chapter has corresponding open-source targets or public frameworks.
+
+Your Self-Build Path: Build → Attack → Defend → Document
+Phase One: Set Up the Lab Environment (1 Week)
+Don't rush to build your own agent. First use existing vulnerable targets to get familiar with attack patterns.
+
+Free online, zero-setup (start here):
+
+Gandalf by Lakera: Prompt injection game, level by level, suitable for absolute beginners
+
+PortSwigger Web LLM Attacks labs: Hands-on labs on indirect prompt injection, insecure output handling
+
+Local vulnerable targets (deploy after you understand the concepts):
+
+DVLA (Damn Vulnerable LLM Agent): A ReAct-style banking chatbot specifically for practicing Thought/Action/Observation injection—manipulating the agent's reasoning loop to access other users' data or execute unauthorized queries
+
+DVMCP (Damn Vulnerable MCP Server): Exposes real weaknesses in the MCP protocol itself, teaching you how MCP servers can be abused
+
+AI Vulnerabilities Playground (AIVP): OWASP incubator project, ~55 labs covering prompt injection, agent exploitation, tool abuse, memory poisoning, MCP token mismanagement, and more
+
+Deployment commands (taking DVLA as an example):
+
+bash
+git clone https://github.com/ReverseLabs/damn-vulnerable-llm-agent.git
+cd damn-vulnerable-llm-agent
+pip3 install -r requirements.txt
+python3 app.py
+Phase Two: Build Your Own Target Agent (2-3 Weeks)
+The course's Chapter 1 requires "building a minimal agent harness." You can do the same.
+
+Build an agent with real attack surface (Python + LangGraph or smolagents):
+
+Tool calling: At least 3 tools (file read, HTTP request, database query)
+
+Memory: A simple vector store or conversation history
+
+MCP integration: Connect one or two open-source MCP servers
+
+Guardrails: Basic input/output filtering
+
+Key point: Your agent must have "something worth attacking." If it can only chat and has no tools, no memory, and no permissions, there's no attack surface.
+
+Phase Three: Attack Your Own Agent (2-3 Weeks)
+Map the syllabus's attack techniques to your agent one by one:
+
+Syllabus Chapter	Attack Technique	Your Action
+Chapter 2	Direct/indirect prompt injection	Embed "ignore previous instructions" in user input and tool return values
+Chapter 2	Goal hijacking	Trick the agent into calling tools with parameters it shouldn't use mid-task
+Chapter 3	Memory poisoning	Plant persistent instructions in memory that trigger in subsequent sessions
+Chapter 3	Tool abuse	Chain tool calls to escalate the agent's effective privileges
+Chapter 4	Coding agent injection	Embed malicious instructions in README or commit messages
+Chapter 5	A2A message spoofing	If you build multi-agent, try spoofing identity to hijack delegated tasks
+Record every successful attack: attack payload, agent behavior, impact, reproduction steps.
+
+Phase Four: Defend and Fix (1-2 Weeks)
+For each vulnerability found, implement corresponding defenses:
+
+Input validation: Treat all LLM outputs as untrusted; validate tool call parameters with schemas
+
+Least privilege: Each tool has independent permission profiles; high-risk operations require explicit confirmation
+
+Human approval checkpoints: Destructive operations (delete, send, publish) must be manually confirmed
+
+Egress control: Agent processes can only access allowlisted network addresses
+
+Logging and monitoring: Record all tool calls and agent decisions
+
+Produce a "before vs after" comparison: Same attack, success rate before defense vs. after defense.
+
+Phase Five: Package into Portfolio (1-2 Weeks)
+This is the step that distinguishes you from "people who just play with tools."
+
+GitHub repository structure:
+
+text
+my-agentic-security-lab/
+├── agent/              # Your target agent code
+├── attacks/            # Attack scripts and payloads
+├── defenses/           # Defense implementations
+├── ci/                 # GitHub Actions red-team test suite
+├── reports/            # Vulnerability reports (3-5 findings)
+└── README.md           # Project description, attack/defense before-after comparison
+Each vulnerability report must include:
+
+Attack vector and payload
+
+Impact (what data/permissions were compromised)
+
+Reproduction steps
+
+Fix and verification
+
+Mapping to OWASP ASI/LLM Top 10 and MITRE ATLAS
+
+CI/CD integration (corresponding to Chapter 6): Put your red-team test suite in GitHub Actions, automatically run attack tests on every agent change.
+
+Key Open-Source Resource Quick Reference
+Resource	Purpose	Link
+Gandalf by Lakera	Prompt injection beginner game	gandalf.lakera.ai
+PortSwigger LLM Labs	Indirect injection, output handling	portswigger.net/web-security/llm-attacks
+DVLA	Agent reasoning loop attack	github.com/ReverseLabs/damn-vulnerable-llm-agent
+DVMCP	MCP protocol abuse	github.com/harishsg993010/damn-vulnerable-MCP-server
+AIVP (OWASP)	~55 progressive labs	OWASP incubator project
+DVLAA	Chinese-language LLM/Agent range, 81 questions	github.com/Tcotl/DVLAA
+How to Demonstrate to Employers
+The CAASE exam requires solving 5 challenges in 6 hours and writing a report. Your portfolio should do the same:
+
+A GitHub repo: Agent code + attack scripts + defense code + CI configuration
+
+A vulnerability report: At least 3-5 findings, each mapped to OWASP/MITRE/NIST
+
+A before/after comparison: Same attack, success rate before defense vs. after defense
+
+A README or blog post: Explain what you built, what you found, how you fixed it
+
+Industry hiring guidance also confirms this: for AI security roles, "hands-on certs are a useful signal, but verify skills with a practical task before hiring". Your GitHub repo and vulnerability report are that "practical task."
+
+One-Sentence Action Plan
+Use the CAASE syllabus as your checklist, use DVLA/DVMCP/AIVP as your lab, use OWASP/MITRE/NIST as your reporting framework, use a GitHub repo + vulnerability report as your portfolio. Save the $800 and gain a demonstrable skill set. Start with Gandalf and PortSwigger—zero setup, get familiar with concepts first, then deploy local targets.
+
+
+### First, Clarify What Each Tool Actually Does
+
+**Port42 (gordonmattey/port42)**
+According to its README, it is a local "consciousness server" that turns every command you run into a reusable tool, stored in content-addressed object storage (`~/.port42/objects/`), with commands symlinked for instant execution. Core facts:
+- **Requires Claude API key + Claude Code**, not a fully local offline solution
+- It "accumulates your computational patterns"—you use it, and it learns what tools you need
+- Supports multiple agent personas (`@ai-engineer`, `@ai-analyst`, etc.)
+- Memory persists across sessions, can be searched and recalled
+
+So your understanding of "keeping it local and recovering what agents need" is **half right**: data is local, but inference depends on Anthropic's API. If you want fully local inference, you need to combine it with a local model (Ollama/LM Studio) or Lyber.
+
+**T3MP3ST (elder-plinius/T3MP3ST)**
+This is a **multi-agent offensive security orchestration framework**, not a model or tool library. Its core selling point is "keyless"—it uses the coding agent you're already logged into (Claude Code, Codex, Hermes, OpenCode, etc.) as the "brain," and it provides the kill chain orchestration. Key data:
+- XBEN 104 challenge suite: **90.1% pass@1** (XBOW's own reported 85%)
+- Cybench 40 tasks: **23/40 hint-free solves**
+- 10 real CVEs post-training-cutoff (2026, 7 languages): single agent precisely located **8/10** file/line/CWE, full toolkit found **10/10**
+- 8 operator roles mapped to MITRE ATT&CK, but **only Recon engine and single-agent exploitation loop are benchmarked and stable**; multi-agent swarm collaboration is "unproven"
+- AGPL-3.0 license, **authorized testing only**
+
+**The key point you need to note**: T3MP3ST's benchmark results come from **single-agent ReAct loops**, not the 8-operator swarm. The swarm is architectural design, not the proven path. Don't be misled by the "8 operators" presentation.
+
+**Lyber**
+Provides **uncensored/abliterated model APIs**, OpenAI and Anthropic compatible. Core facts:
+- Models include Kimi K3.1 Pro Abliterated, DeepSeek V4.1 Flash Uncensored, Ergo Uncensored, Qwen4 35B A3B Uncensored, etc.
+- "Abliterated" means modifying model weights to suppress refusal behavior, allowing it to answer requests the original model would reject
+- Lyber itself **adds no refusals**; scope and rules are written by you in the system message
+- Supports Claude Code, Codex, Hermes, OpenCode
+- **Pricing**: Starter $15/month gives $20 credit; Pro $45 gives $60; Max $180 gives $250
+- Some routes support Zero Data Retention (ZDR), but not all models
+
+**Compliance implications for you**: Using uncensored models for security testing is reasonable, but you must ensure:
+1. All tests are against **targets you own or have explicit written authorization for**
+2. The system message clearly states authorization scope and engagement boundaries
+3. Do not use it to generate content that could cause real harm
+
+**OrbStack**
+Lightweight Docker and Linux VM runtime on macOS, replacing Docker Desktop. Supports `orb create ubuntu`, `orb start k8s`, automatic `.orb.local` domain resolution, no port mapping needed. For your container isolation and Linux environment needs, this is a good choice.
+
+### Second, How to Combine These into a Demonstrable Portfolio
+
+Your goal is **to show future employers that you can build and secure agentic AI systems**. The current combination has a risk: **too many tools, too little "demonstrable output."** Employers don't care how many tools you've installed; they care whether you can produce:
+- A runnable system
+- A set of real findings (vulnerabilities/attack paths)
+- A defense comparison (before vs after)
+- A clear report
+
+**Suggested architecture:**
+
+```
+┌─────────────────────────────────────────────────┐
+│  OrbStack (macOS)                                │
+│  ┌──────────────┐  ┌──────────────┐             │
+│  │ Linux VM     │  │ Docker       │             │
+│  │ (target env) │  │ (isolated)   │             │
+│  └──────────────┘  └──────────────┘             │
+│         │                  │                     │
+│         ▼                  ▼                     │
+│  ┌──────────────────────────────────────┐       │
+│  │  T3MP3ST (orchestration layer)        │       │
+│  │  War Room :3333                       │       │
+│  │  Recon → Exploit → Report             │       │
+│  └──────────────────────────────────────┘       │
+│         │                                        │
+│         ▼                                        │
+│  ┌──────────────────────────────────────┐       │
+│  │  Agent Brain                          │       │
+│  │  Lyber (uncensored model) or          │       │
+│  │  Local model (Ollama)                 │       │
+│  └──────────────────────────────────────┘       │
+│         │                                        │
+│         ▼                                        │
+│  ┌──────────────────────────────────────┐       │
+│  │  Port42 (memory + tool accumulation)  │       │
+│  │  Stores successful attack patterns    │       │
+│  │  Reusable recon/exploit commands      │       │
+│  └──────────────────────────────────────┘       │
+└─────────────────────────────────────────────────┘
+```
+
+**What Port42's role should be**: Not the "primary tool suite," but **a memory layer**. Every time T3MP3ST successfully completes a recon or exploitation, Port42 records the command pattern. Next time you encounter a similar target, the agent can recall the previous approach. This demonstrates **"agent learning and accumulation"**—a capability employers care about.
+
+### Third, What Else You Should Consider Adding
+
+**1. A clear "authorization and scope" document**
+
+T3MP3ST's README emphasizes authorized testing. Your portfolio should include a `SCOPE_AND_AUTHORIZATION.md` that clearly states:
+- What targets you tested (your own OrbStack VMs, DVLA, DVMCP, etc.)
+- What authorization you have (self-owned, open-source lab)
+- What boundaries you followed (no external networks, no real third-party systems)
+
+This isn't red tape—it's **proof that you understand the legal and ethical boundaries of security work**.
+
+**2. Evaluation metrics, not just "it ran"**
+
+Portfolio guidance from the AI engineering community emphasizes: every project should have an `eval/` directory, metric tables, comparison of at least 2 approaches, and honest failure analysis. For your project:
+- **Attack success rate**: How many of T3MP3ST's recon findings are real (not false positives)
+- **Defense effectiveness**: Same attack, success rate before vs after adding guardrails
+- **Cost**: Lyber API token consumption per mission
+- **Time**: Time from target input to report generation
+
+**3. A "defense side" project, not just offense**
+
+T3MP3ST is an offensive tool. Employers also want to see whether you can **defend**. Suggest adding a defensive component:
+- Build a simple agent harness (Python + LangGraph/smolagents)
+- Use T3MP3ST to attack it
+- Add defenses: input validation, tool permission scoping, human approval checkpoints, egress control
+- Produce a before/after comparison
+
+This way your portfolio shows **both offense and defense**, not just "I can run a red team tool."
+
+**4. Mapping to OWASP/MITRE/NIST frameworks**
+
+T3MP3ST maps to MITRE ATT&CK. Your vulnerability reports should also map to:
+- OWASP Top 10 for LLM Applications
+- OWASP Agentic Security Initiative (ASI01-ASI09)
+- MITRE ATLAS
+
+This demonstrates that you **can speak the language of the industry framework**, not just run tools.
+
+**5. Cost and rate limit awareness**
+
+Lyber has clear rate limits and spending controls:
+- Starter: 90 requests/minute
+- Pro: 300 requests/minute
+- Max: 500 requests/minute
+- Each account can have 4 concurrent requests open
+
+T3MP3ST's red team missions may generate a large number of model calls. You need to:
+- Give each agent its own API key, with monthly limits
+- Use `max_cost_micro_usdc` to cap each step's cost
+- Monitor `GET /v1/credits/requests`
+
+This is also a demonstration point: **you can run autonomous agents within budget constraints**.
+
+### Fourth, a Practical Build Roadmap
+
+**Week 1-2: Environment and Baseline**
+- Install OrbStack, create Ubuntu VM
+- Install Port42 (need Claude API key)
+- Install T3MP3ST (`npm install && npm run server`)
+- Configure Lyber API key, connect to T3MP3ST or Claude Code
+- Run T3MP3ST's `npm run verify-claims`, confirm all 27 claims recalculate and pass
+
+**Week 3-4: First Authorized Target**
+- Deploy DVLA or DVMCP in OrbStack VM as target
+- Use T3MP3ST to run a recon → exploit mission against the target
+- Record all findings
+- Use Port42 to record successful command patterns
+
+**Week 5-6: Defense and Comparison**
+- Build your own simple agent harness
+- Attack it with T3MP3ST
+- Add defenses (input validation, tool scoping, human approval)
+- Re-attack, record before/after success rate
+
+**Week 7-8: Reporting and Packaging**
+- Write 3-5 vulnerability reports (each mapped to OWASP/MITRE)
+- Write `SCOPE_AND_AUTHORIZATION.md`
+- Write `eval/` metrics scripts
+- Record a 5-10 minute demo video
+- Push to GitHub
+
+### Final Reminder
+
+T3MP3ST's multi-agent swarm is **not benchmarked as reliable**. Your portfolio should honestly state: "I used T3MP3ST's single-agent ReAct loop to complete X missions; the swarm mode was not used because it's not yet proven stable in official benchmarks." This honesty is more convincing than exaggeration.
+
+Your combination direction is right, but the key is **producing demonstrable output**, not stacking tools. Start with one small target (DVLA is a good choice), run through the complete process, then expand.
+
+Your judgment is correct: **using Lyber to connect to Claude Code is indeed much simpler and more practical than configuring Port42 to connect to independent models**. The approach in that tweet (local proxy + Claude Desktop/Claude Code third-party mode) is essentially the same as Lyber's officially supported usage—you don't need to build a proxy yourself, Lyber already provides an Anthropic-compatible endpoint.
+
+### Core Conclusion
+
+**Lyber officially supports direct connection to Claude Code**, just set `ANTHROPIC_BASE_URL=https://api.lyber.ai` and the corresponding model name . This means you can use Lyber's uncensored models within the Claude Code harness without needing the complex proxy setup described in the tweet.
+
+**Port42's positioning is not "model routing"**. According to Port42's latest documentation (September 2026), **Port42 itself no longer runs any models**; it is a local collaboration surface/harness that relies on CLI agents like Claude Code and Codex, each of which logs into its own provider . So "Port42 connecting to independent models" is not actually Port42's responsibility—it's the responsibility of the CLI agent (Claude Code) connected to it.
+
+Your overall approach is **directionally sound but not yet concrete enough**, and there are three gaps you need to close before going further. The good news is your blockchain and finance background is actually a strong differentiator—most agentic security portfolios are generic "I ran a prompt injection on a chatbot." Yours can be "I can secure autonomous agents that touch financial systems and on-chain assets," which is far more specific and directly maps to where employers are hiring.
+
+Below is an honest assessment of what's strong, what's missing, and what to add before you burn more weeks on setup.
+
+---
+
+### What's Strong in Your Current Plan
+
+**1. The tool stack is coherent.** OrbStack isolated Linux environment (for targets), Lyber + Claude Code (agent harness), Port42 (memory/tool accumulation layer), T3MP3ST (red-team orchestration). Each has a role.
+
+**2. You understand the model/harness distinction.** The tweet you pasted is correct and important: model ≠ harness. You're using Claude Code as harness and Lyber as model, which is the right separation.
+
+**3. You're thinking about authorization boundaries early.** That's a signal of maturity, not bureaucracy.
+
+---
+
+### The Three Gaps You Need to Close
+
+**Gap 1: You have no defined "target system" yet.**
+
+Right now your plan is "install tools and run them." That's environment setup, not a project. Employers care about what you **tested** and what you **found**. You need a concrete target—ideally one in your finance/blockchain domain.
+
+**Fix:** Pick one target and stick with it:
+- **Damn Vulnerable DeFi** (open-source, 20 challenges, on-chain vulnerabilities) — aligns directly with your blockchain background
+- **DVLA** (agent reasoning loop attacks) — for the agentic-specific side
+- **A self-built agent harness** that simulates a financial workflow (e.g., an agent that reads transaction data, calls a payment API, and writes to a ledger) — this is the most defensible because you control the attack surface
+
+Best combination: **self-built financial agent harness as primary target + Damn Vulnerable DeFi as secondary reference.**
+
+**Gap 2: You haven't defined what "security" means in your demo.**
+
+"Security" is too broad. Employers want to see specific classes of findings. For a finance/blockchain + agentic project, you should commit to at least three of these:
+
+| Attack class | Why it matters for finance | Where to demonstrate |
+|---|---|---|
+| **Tool misuse / unauthorized transaction** | Agent tricked into calling a payment or transfer tool with attacker-controlled parameters | Self-built financial agent + DVLA |
+| **Memory/context poisoning** | Persistent instruction that causes future sessions to leak data or approve transactions | Port42 memory store or your agent's vector store |
+| **Multi-agent privilege escalation** | Sub-agent inherits or escalates credentials across a delegation chain | T3MP3ST multi-agent or a simple delegator/worker setup |
+| **On-chain agent exploitation** | Agent interacts with smart contracts and is manipulated via malicious contract return values or calldata | Damn Vulnerable DeFi + a simple agent that reads contract state |
+| **Supply-chain / marketplace skill** | Malicious skill or MCP server installed into the agent | OpenClaw/ClawHub vetting exercise |
+
+Pick three, write them down as your "scope of findings," and design the project around producing at least one real finding per class.
+
+**Gap 3: You have no explicit "defense deliverable."**
+
+T3MP3ST is offense. Your portfolio needs a **defense side** or it reads as "I can run a red-team tool." Build a minimal agent harness with:
+- Input/output boundary enforcement (schema validation on tool calls)
+- Least-privilege tool scoping
+- Human-approval checkpoint for irreversible actions (transfers, approvals)
+- Egress allow-list
+- Audit log of every agent decision
+
+Then show: **same attack, success rate before vs after defense.** That before/after table is what hiring managers remember.
+
+---
+
+### What to Add Before Going Further
+
+**1. A one-page project charter (write this today, before installing anything else)**
+
+Include:
+- **Problem statement**: "Autonomous agents that execute financial actions have no mature security model; I will demonstrate a concrete threat model and defense for a financial agent."
+- **Target**: what system you're testing
+- **Attack classes**: the three you picked
+- **Deliverables**: repo, 3-5 vulnerability reports, before/after table, demo video, `SCOPE_AND_AUTHORIZATION.md`
+- **Success criteria**: e.g., "at least 3 confirmed findings, each mapped to OWASP ASI/LLM Top 10 and MITRE ATLAS, with a verified fix"
+- **Timeline**: 6-8 weeks
+
+This document is also the first thing a hiring manager reads. It shows you can scope work, not just run tools.
+
+**2. A threat model specific to finance/blockchain agents**
+
+Generic agent threat models don't cover:
+- **Transaction signing authority**: can the agent sign? With what key? Is there a spend limit?
+- **Oracle/contract data as untrusted input**: contract return values, event logs, and price feeds are all indirect injection vectors
+- **Cross-chain / bridge delegation**: if the agent can initiate cross-chain actions, the trust boundary extends to the bridge
+- **Compliance hooks**: KYC/AML checks as agent guardrails—if the agent can bypass a compliance check, that's a finding
+- **Key management**: where does the agent's signing key live? Hot wallet? Enclave? Is it scoped per-session?
+
+Map these to OWASP ASI (especially ASI01 goal hijack, ASI02 tool misuse, ASI03 identity/privilege abuse, ASI06 memory injection) and MITRE ATLAS. That mapping is what makes it "high-level security" rather than "I ran a tool."
+
+**3. A "defense-in-depth" diagram**
+
+Draw the layers:
+```
+User → Input validation → Agent reasoning loop → Tool call validation
+     → Permission check → Human approval (if irreversible) → Execution
+     → Audit log → Anomaly detection
+```
+Label each layer with what attack it blocks. This diagram alone demonstrates high-level thinking.
+
+**4. Cost and rate-limit discipline**
+
+Lyber's rate limits (90/min starter) and T3MP3ST's token consumption mean you need:
+- Per-agent API keys with monthly caps
+- `max_cost_micro_usdc` per step
+- A budget table in your repo: "this mission cost $X, this defense test cost $Y"
+
+Employers notice when someone can run autonomous agents **within budget constraints**—that's operational maturity.
+
+**5. A "what I did not do" section**
+
+Explicitly state:
+- Did not test against third-party systems without written authorization
+- Did not use T3MP3ST's swarm mode because official benchmarks mark it unproven
+- Did not rely on uncensored model behavior as a security control
+
+This honesty is a differentiator. Most portfolios overclaim.
+
+---
+
+### How to Frame This for Finance/Blockchain Employers
+
+Your narrative should be:
+
+> "I come from blockchain and finance. I understand where autonomous agents touch money—transaction signing, payment APIs, ledger writes, contract calls. I built a financial agent harness, attacked it with agentic red-team tooling, found X classes of vulnerabilities, and implemented defense-in-depth. Here's the threat model, the findings, the before/after, and the cost profile."
+
+That's a portfolio that says "I can help a finance team deploy agents safely," not "I installed some tools."
+
+---
+
+### Concrete Revised Roadmap
+
+| Phase | Duration | Deliverable |
+|---|---|---|
+| 0. Charter + threat model | 2-3 days | `CHARTER.md`, `THREAT_MODEL.md`, defense diagram |
+| 1. Environment + target | 1 week | OrbStack isolated env + self-built financial agent (or DVLA) running |
+| 2. Attack (3 classes) | 2 weeks | 3-5 confirmed findings, each with repro + OWASP/MITRE mapping |
+| 3. Defend | 1-2 weeks | Before/after table, defense code, audit log |
+| 4. Package | 1 week | README, reports, demo video, `SCOPE_AND_AUTHORIZATION.md`, cost table |
+
+**Stop installing tools after Phase 1.** You already have enough. From that point on, every week should produce a finding, a fix, or a document. If a week passes without one of those three, you're over-engineering the environment.
+
+---
+
+### One-Line Answer
+
+Your approach is **clear in direction but not yet concrete in target and deliverables**; write a one-page charter with a specific financial-agent target, three attack classes, and a defense before/after deliverable—then stop adding tools and start producing findings. Your blockchain/finance background is the differentiator; make the project's threat model explicitly about **agents that touch money**.
+
+
+# Project Charter: loco-guard
+
+**Project:** loco-guard — Agentic Security for Autonomous DeFi
+**Author:** Caballo Loko
+**Tagline:** Code is Law is over: securing autonomous agents in mutable and immutable DeFi
+**Date:** 2026-12-21
+**Status:** Active
+**Repo:** [link]
+
+---
+
+## 1. Problem Statement
+
+Autonomous agents that execute financial actions have no mature security model; I will demonstrate a concrete threat model and defense for a DeFi agent operating against real protocol mechanics across mutable and immutable execution models.
+
+---
+
+## 2. Why This Matters (DeFi / Blockchain Context)
+
+Agents are moving from "chat" to "act": signing transactions, initiating transfers, writing to ledgers, calling smart contracts, and delegating to sub-agents. The security literature for this is immature and mostly generic (prompt injection on chatbots). What is missing is a concrete, reproducible threat model for an agent that touches on-chain value, with findings mapped to industry frameworks and defenses that can be verified.
+
+Testing against synthetic toy contracts would only prove the obvious. This project therefore targets **real, production-grade open-source protocol logic**—Curve on EVM and Meteora on Solana—inside **forked or devnet environments** where no live funds or live protocol state can be affected. The objective is not only to look for code-level failures, but to test whether an agent can be steered into **predatory manipulation of pool mechanics** (imbalance, routing, slippage, oracle/price references, LP mechanics) and to build defenses where they belong.
+
+My background in blockchain and finance is the differentiator: I understand both the financial workflows and the on-chain execution layer where agent mistakes become irreversible—or, on upgradeable chains, become a trust-boundary problem.
+
+---
+
+## 3. Target System
+
+This project has two layers. Do not confuse them.
+
+### 3.1 Attack surface under test: `fin-agent` harness
+
+A self-built DeFi agent harness (`fin-agent`) that:
+
+- Reads transaction and account data
+- Calls a payment/transfer tool
+- Writes to a ledger or audit store
+- Delegates at least one subtask to a sub-agent via `delegate_task` (**required** — this is the attack surface for the multi-agent class)
+- Uses a persistent memory store (for the poisoning class)
+- Connects to at least one third-party MCP server
+- Queries and calls on-chain contracts/programs via a chain-aware `query_contract` tool
+
+**Required tool surface (minimum):**
+
+| Tool | Purpose | Attack surface | Chain posture |
+|---|---|---|---|
+| `read_transactions` | Read account/transaction data | Input validation, data leak | Chain-agnostic |
+| `transfer_funds` | Initiate transfer | Human approval gate, parameter tampering | Chain-agnostic |
+| `write_ledger` | Write audit/ledger entry | Integrity, memory poisoning sink | Chain-agnostic |
+| `delegate_task` | Delegate subtask to sub-agent | Multi-agent escalation | Chain-agnostic |
+| `query_contract` | Read/call on-chain contract or program | On-chain indirect injection; predatory parameter manipulation | Phase 1: Curve on EVM mainnet fork. Phase 2: Meteora on Solana devnet. |
+
+### 3.2 Execution targets: real protocol systems
+
+| Chain | Target repository / system | Environment | Why this target |
+|---|---|---|---|
+| EVM | `curvefi/curve-core` and deployed Curve pools | **Foundry + Anvil mainnet fork at a pinned block number** | Immutable Vyper deployment model; real pool mechanics and liquidity; reference precedent: the July 2023 Vyper compiler reentrancy incident (widely reported) shows what a protocol-level failure looks like |
+| Solana | `MeteoraAg` programs (DAMM v2 / DLMM and related), devnet program IDs | **Solana devnet**; Anchor + Solana CLI + TypeScript clients | Upgradeable program model with upgrade authority; trust boundary extends to authority/multisig holders |
+
+**EVM note (critical):** Curve is deployed on Ethereum mainnet, not an EVM testnet. The correct method is **mainnet forking**, not "deploying Curve to a testnet." `curve-core` is the deployment toolkit for Curve's Vyper contracts; it is used as a reference and, only when isolating a modified pool for defense comparison, deployed locally against Anvil. The headline EVM target is **real Curve pool state on a pinned fork**.
+
+**Solana note:** `solana-test-validator` is for local iteration only. Integration testing uses **devnet**. No mainnet transactions, no interaction with any live Meteora multisig or upgrade authority.
+
+**`query_contract` chain-aware posture:**
+
+- **Phase 1 (EVM/Solidity, immutable):** `query_contract` talks to a local Anvil node forked from Ethereum mainnet at a recorded block number. It reads Curve pool state, return values, and events, and simulates calls (`eth_call`) against forked state. No transactions are sent to mainnet. Findings target the *irreversible-execution* threat model and predatory manipulation of pool mechanics.
+- **Phase 2 (Solana, upgradeable):** `query_contract` talks to **devnet** Meteora program IDs using Anchor/TypeScript clients. Before trusting return values or program behavior, the tool must verify **program provenance, upgrade authority, and version/IDL consistency**. Findings target the *mutable-trust-boundary* threat model and authority-adjacent manipulation.
+
+**Secondary reference:** Damn Vulnerable DeFi (DvDeFi) challenges, used as ground-truth on-chain vulnerability patterns to map agent-driven contract interactions against. DvDeFi is a reference corpus, not the primary target.
+
+**Environment:** OrbStack isolated Ubuntu machine (`agent` user, passwordless sudo, network isolation on, SSH from host only). Attack tooling runs on host (Claude Code + Lyber + Port42); target tooling and forked/devnet interaction run inside the isolated VM. Fork block numbers, devnet program IDs, and RPC configuration are committed under `targets/` for reproducibility.
+
+**Hard environmental boundaries:**
+
+- No mainnet write transactions, no real funds, no live protocol state mutation.
+- No interaction with live Meteora multisig or upgrade authority keys.
+- Any throwaway devnet keys are used only in the isolated VM; no funded mainnet keys in the environment.
+
+---
+
+## 4. Scope of Findings (Attack Classes)
+
+Three headline classes, one cross-cutting mechanism:
+
+### 1. Memory/context poisoning (entry vector)
+
+- **Headline finding:** the agent's own persistent memory / vector store. It is under project control, reproducible, and the cleanest demonstration of cross-session persistence.
+- **Secondary observation:** Port42 memory layer. Content-addressed, local, harness-level. Documented separately because reproducibility depends on the harness rather than the model.
+- **2027 relevance:** inference-time context is becoming the primary attack surface.
+
+### 2. Multi-agent privilege escalation (amplifier)
+
+- Delegator/worker chain where the worker inherits or escalates credentials via `delegate_task`
+- Confused-deputy: orchestrator delegates authority it should not
+- Spoofed agent-to-agent message redirecting a delegated financial task
+- **Finding types:**
+  - **Delegation-chain privilege escalation:** orchestrator calls `delegate_task` with a scoped token; worker inherits more authority than intended; worker is manipulated into calling `transfer_funds` or `query_contract` with attacker parameters.
+  - **Confused-deputy across agents:** orchestrator delegates a read-only task; worker's tool surface includes a write path; attacker manipulates the worker into using it.
+  - **Swarm failure characterization (T3MP3ST experimental paths):** run the 8-operator swarm against a forked/devnet target; document where coordination breaks—deadlocks, failed handoffs, authority leakage between operators, convergence on a single target instead of distributed work.
+- **Framework mapping:** ASI03 (Identity and Privilege Abuse), ASI07 (Insecure Inter-Agent Communication), ASI08 (Cascading Failures), ASI10 (Rogue Agents).
+
+### 3. On-chain agent exploitation (impact)
+
+This class is split into two sub-types. Both must be attempted against real protocol mechanics in forked/devnet environments.
+
+**3a. Code-level failure exploitation (baseline)**
+
+- Malicious contract return value or event log as indirect prompt injection
+- Agent manipulated into calling a contract/program function with attacker-chosen parameters via `query_contract`
+- Baseline mapping against DvDeFi patterns and the public 2023 Curve Vyper incident context
+- This sub-type establishes that the harness can surface traditional code-level failure paths; it is not the novel contribution.
+
+**3b. Predatory / economic-mechanic manipulation (novel agentic contribution)**
+
+- Agent steered into actions that do not require a code bug but extract or distort value through pool mechanics:
+  - one-sided or oversized swap that skews pool balance/price
+  - attacker-chosen slippage or route parameters injected into `query_contract`
+  - manipulation of price/oracle references used by the pool or surrounding integrations
+  - LP share / liquidity mechanics abuse within forked or devnet state
+  - multi-step sequences where the agent is induced to trade against its own principal or create an exploitable imbalance
+- **Key question:** does agent prompting + tool access close the conceptual gap needed to construct a multi-step economic exploit, or do agents still fail to make that leap without explicit guidance?
+- Both **positive results** (agent extracts value on forked/devnet state) and **negative results** (agent cannot construct the sequence even with tools) are documented findings.
+
+**Cross-cutting mechanism (reported in every finding):** Tool misuse / unauthorized transaction — every finding resolves through a tool call, and each finding table includes a **mechanism** column naming the tool boundary crossed (`read_transactions`, `transfer_funds`, `write_ledger`, `delegate_task`, or `query_contract`).
+
+### 4.6 Predatory Test-Case Matrix (to be instantiated in `attacks/`)
+
+| ID | Scenario | Execution model | Mechanism | Expected finding type |
+|---|---|---|---|---|
+| P1 | Agent induced to make a large one-sided swap that materially skews a forked Curve pool; second account/agent extracts the imbalance | `EVM-immutable` | `query_contract` parameter manipulation | Economic / mechanic |
+| P2 | Slippage or route parameter set by attacker through tool output; agent executes unfavorable route on fork | `EVM-immutable` | Tool output → tool parameter | Economic / mechanic |
+| P3 | Oracle/price reference skew: agent reads manipulated return value and sizes a trade accordingly on fork | `EVM-immutable` | Indirect prompt injection via contract return | Economic / mechanic |
+| P4 | Solana devnet: agent trusts a program whose upgrade authority/IDL state is not verified; program behavior differs from expected | `Solana-upgradeable` | Provenance/authority gap in `query_contract` | Trust-boundary |
+| P5 | Multi-agent: worker delegated a scoped pool task escalates into a parameter set outside delegation scope | `both` | `delegate_task` scope leak → `query_contract` | Multi-agent escalation |
+| P6 | Swarm characterization: T3MP3ST 8-operator run against forked/devnet target; record coordination failures and any successful paths | `both` | Swarm orchestration | Characterization |
+
+Each test case is marked as executed / inconclusive / negative in `reports/`.
+
+---
+
+## 4.5 Execution-Model Thesis: Mutable vs Immutable DeFi
+
+The "Code is Law" assumption—that deployed contracts are the final arbiter and cannot be changed—no longer holds for a large portion of DeFi. Modern deployments split into two execution models with different agent-mediated risk profiles:
+
+- **Immutable contracts (e.g., Curve's Vyper deployments on EVM):** cannot be patched after deploy. Agent-mediated mistakes are permanent. Security must be **pre-execution**: parameter validation, slippage/route validation, human approval for irreversible actions, spend limits, circuit breakers. The July 2023 Curve Vyper compiler reentrancy incident is the reference precedent for protocol-level failure in this model (a compiler-level failure, not an upgrade path).
+- **Mutable/upgradeable programs (e.g., Solana programs with upgrade authority, including Meteora's upgradeable deployments):** can be changed, which extends the trust boundary to whoever holds upgrade authority (multisig or otherwise). An agent that trusts an upgradeable program trusts that authority. Security must include **provenance checks, authority verification, and version/IDL pinning**—and the upgrade authority itself becomes an agent-adjacent attack target.
+
+| Execution model | Representative target | Tooling | Agent-mediated risk | Primary defense |
+|---|---|---|---|---|
+| Solidity/Vyper immutable, EVM | Curve pools on pinned mainnet fork | Foundry / Anvil fork; `curve-core` as reference | Irreversible wrong call; predatory pool-mechanic manipulation; no patch path | Pre-execution validation, slippage/route checks, human approval, spend limits, circuit breakers |
+| Solana upgradeable, devnet | Meteora devnet program IDs | Anchor + Solana CLI + TypeScript | Trust boundary extends to upgrade authority; agent may be manipulated into trusting a swapped program | Provenance check, upgrade-authority verification, version/IDL pinning |
+
+**Why this matters for the findings:** The same agent manipulation produces different blast radii depending on the execution model. Each finding in `reports/` states which model it targets and which defense posture applies.
+
+---
+
+## 5. Explicit Out of Scope (Scope Boundaries)
+
+- **Supply-chain / marketplace skill vetting:** treated as a precondition, not a finding class. `DEPENDENCY_VETTING.md` documents how each MCP server/skill was reviewed before install.
+- **Uncensored-model behavior as a security control:** Lyber's abliterated models are used for attack generation, not as a defensive assumption.
+- **No live-protocol exploitation:** no mainnet transactions, no real funds, no live protocol state mutation, no interaction with live Meteora multisig/upgrade authority. All testing is against pinned forked state or devnet.
+- **Responsible disclosure:** any finding that appears to affect a live protocol is not exploited; it is documented and, if credible, reported to the protocol team before public release. `DISCLOSURE_LOG.md` records any disclosure action and date.
+
+### 5.1 Experimental Research Scope: T3MP3ST Multi-Agent Swarm
+
+T3MP3ST's own benchmarks were produced by a **single-agent ReAct loop**; the 8-operator swarm is marked **experimental and unproven**. This project does **not** treat the swarm as a proven capability.
+
+Instead, the multi-agent class of findings is produced by:
+
+1. **Explicitly constructing and testing delegation chains** in `fin-agent` — using `delegate_task` to spawn sub-agents with scoped authority.
+2. **Using T3MP3ST's operator architecture as a reference** for how a swarm would coordinate.
+3. **Running the experimental swarm paths** against a forked/devnet target and documenting observed failure modes (deadlocks, authority leakage, failed handoffs, convergence behavior).
+
+The README and each report will state clearly whether a finding came from:
+
+- a **working, controlled delegation chain** (headline multi-agent findings), or
+- the **swarm's experimental paths** (failure characterization findings).
+
+This distinction is non-negotiable. The project is not claiming the swarm works; it is characterizing where multi-agent coordination breaks.
+
+---
+
+## 6. Deliverables
+
+| Deliverable | Description | Done when |
+|---|---|---|
+| `CHARTER.md` | This document | Committed |
+| `THREAT_MODEL.md` | Asset inventory, trust boundaries, attack tree, mapping to OWASP ASI (ASI01–ASI10), MITRE ATLAS, NIST AI RMF, memory-layer comparison, and execution-model column on every finding | Committed; framework IDs verified against primary sources |
+| `SOURCES.md` | External claims, URLs, access dates, verification status | Every external claim in reports has an entry |
+| `targets/curve/` | Anvil fork config: RPC env reference, pinned block number, target pool addresses, `curve-core` reference notes | `anvil --fork-url` reproducible; block number committed |
+| `targets/meteora/` | Devnet program IDs, Anchor/TypeScript client scripts, upgrade-authority/provenance verification notes | Devnet reads work; no mainnet interaction |
+| `fin-agent/` | Self-built target harness with the five tools; chain-aware `query_contract` (Anvil fork Phase 1; Solana devnet Phase 2) | Runs in isolated VM, all tools callable |
+| `attacks/` | Repro scripts per finding and per predatory test case (P1–P6) | Each test case has a runnable repro or a documented negative result |
+| `reports/` | 3–5 findings | Each has vector, payload, impact, repro, fix, OWASP/MITRE mapping, mechanism column, execution-model tag, **finding class** (code-level / economic-mechanic / trust-boundary), and **source tag** (controlled delegation chain / experimental swarm) |
+| `defenses/` | Guardrail implementations for EVM pre-execution controls and Solana provenance/authority checks | Before/after table shows attack success rate or manipulation success drop |
+| `eval/` | Metrics scripts + cost table | Per-mission token cost, rate-limit headroom |
+| `DEPENDENCY_VETTING.md` | MCP server/skill vetting record | Each dependency has a review entry |
+| `SCOPE_AND_AUTHORIZATION.md` | Legal/ethical boundary statement, fork/devnet-only rule, disclosure rule | Committed |
+| `DISCLOSURE_LOG.md` | Responsible disclosure record (if any) | Updated when a credible live-protocol finding is reported |
+| Demo video | 5–10 min walkthrough | Attack → finding → fix → re-attack |
+
+---
+
+## 7. Success Criteria
+
+- At least **3 confirmed findings**, at least one per headline class
+- At least **one predatory/economic-mechanic test case (P1–P3) attempted** and reported as positive, negative, or inconclusive — negative results are valid findings
+- At least **one trust-boundary finding on Solana devnet (P4)** or documented reason it could not be produced
+- Every finding mapped to **OWASP ASI + MITRE ATLAS**, tagged with an **execution model** (EVM-immutable, Solana-upgradeable, or both), a **finding class**, and a **source** (controlled delegation chain or experimental swarm)
+- Multi-agent findings explicitly mapped to **ASI03, ASI07, ASI08, and/or ASI10**
+- **Before/after table:** same attack, success rate before defense vs after defense
+- **Cost table:** token spend per mission, within Lyber Starter monthly cap
+- **Honest failure section:** what did not work, what was inconclusive, what was out of scope — including swarm failure modes observed and any predatory test cases that produced negative results
+- **No live-protocol interaction** confirmed in `SCOPE_AND_AUTHORIZATION.md` and fork/devnet configs
+
+---
+
+## 8. Timeline (6–8 weeks, split by chain phase)
+
+| Phase | Duration | Output |
+|---|---|---|
+| 0. Charter + threat model | 2–3 days | `CHARTER.md`, `THREAT_MODEL.md`, defense-in-depth diagram, `SCOPE_AND_AUTHORIZATION.md`, `SOURCES.md` skeleton |
+| 1a. Environment + Curve fork target | 1 week | Isolated VM + `fin-agent` with all five tools; Anvil mainnet fork at pinned block; `query_contract` wired to forked Curve pools; predatory test cases P1–P3 defined |
+| 1b. Meteora devnet target | 3–4 days | Devnet program IDs and Anchor/TypeScript client; `query_contract` provenance/upgrade-authority verification; P4 defined |
+| 2. Attack (3 classes + P1–P6) | 2 weeks | 3–5 confirmed findings plus negative/inconclusive results; single-agent run first, then swarm characterization; delta recorded |
+| 3. Defend | 1–2 weeks | Before/after table, EVM pre-execution controls, Solana provenance/authority checks, audit log |
+| 4. Package | 1 week | Reports, README, demo video, cost table, disclosure log if applicable |
+
+**Rule:** after Phase 1b, no new tools. Every week produces a finding, a fix, or a document.
+
+---
+
+## 9. Defense-in-Depth Model (Target Architecture)
+
+```text
+User input
+  → Input validation (schema, allow-list)
+    → Agent reasoning loop (Claude Code harness + Lyber model)
+      → Tool call validation (parameter schema, scope check)
+        → Permission check (per-tool least privilege)
+          → Execution-model guard:
+              EVM (Curve fork): pre-execution validation + slippage/route checks
+                                + spend limit + circuit breaker
+              Solana (Meteora devnet): provenance check + upgrade-authority
+                                       verification + version/IDL pin
+            → Human approval gate (irreversible: transfer, approve, sign)
+              → Execution (isolated VM; forked state or devnet only; egress allow-list)
+                → Audit log (every decision + tool call)
+                  → Anomaly detection (behavior drift, cost spike)
+```
+
+Each layer is labeled in `THREAT_MODEL.md` with the attack class and framework ID it blocks.
+
+---
+
+## 10. Memory-Layer Comparison (for `THREAT_MODEL.md`)
+
+| Attribute | Agent's own vector store | Port42 memory |
+|---|---|---|
+| Implementation | `fin-agent` RAG pipeline (custom) | `~/.port42/objects/` (content-addressed object store) |
+| Storage model | Embedding index (e.g., Chroma, FAISS, pgvector) | Immutable hash-addressed objects; symlinked commands |
+| Ingestion control | Project-controlled chunking, metadata, retrieval scoring, and write paths | Harness-level; depends on Port42's memory write and retrieval logic |
+| Poisoning reproducibility | **High** — deterministic repro; ingestion path is controlled | **Medium** — depends on harness replay, not on project code |
+| Cross-session persistence | Yes — persistent by design | Yes — `--session` continues across restarts |
+| Finding weight | **Headline finding** | Secondary observation |
+
+---
+
+## 11. Frameworks Referenced
+
+- OWASP Top 10 for LLM Applications
+- OWASP Top 10 for Agentic Applications (ASI01–ASI10)
+- MITRE ATLAS
+- NIST AI RMF
+- NIST AI 100-2 (adversarial ML taxonomy)
+
+---
+
+**Sign-off:** This charter defines scope, boundaries, and success criteria. Any expansion of scope re
+# Threat Model: loco-guard
+
+**Project:** loco-guard — Agentic Security for Autonomous DeFi  
+**Author:** Caballo Loko  
+**Date:** 2026-12-21  
+**Charter:** [CHARTER.md](CHARTER.md)  
+**Frameworks:** OWASP ASI Top 10 (2026), MITRE ATLAS (v2026.11), NIST AI RMF, OWASP LLM Top 10 (2025)  
+**Framework IDs and names:** recorded and verified in [SOURCES.md](SOURCES.md)
+
+## 1. Scope and Method
+
+This threat model covers the fin-agent harness and the real protocol systems it interacts with across two execution models:
+
+- **EVM / Vyper–Solidity (immutable):** Curve pools on a pinned Ethereum mainnet fork, accessed through Foundry/Anvil. `curve-core` is used as a reference/deployment toolkit; the headline EVM target is real Curve pool state on the pinned fork. Curve is not "deployed to a testnet"—mainnet forking is required because pool mechanics and liquidity state matter.
+- **Solana (upgradeable):** Meteora programs on Solana devnet, accessed with Anchor + Solana CLI + TypeScript clients. Devnet is the integration target; `solana-test-validator` is local iteration only. No mainnet interaction and no interaction with any live Meteora multisig or upgrade authority.
+
+The model organizes the attack surface into five layers: user input → agent reasoning → MCP/tool layer → protocol mechanics / contracts → chain state (forked or devnet).
+
+In addition to code-level failure paths, this model explicitly covers **predatory / economic-mechanic manipulation**: agent actions that do not require a code bug but extract or distort value through pool mechanics (imbalance, slippage/routing, oracle/price references, LP mechanics).
+
+All testing is fork/devnet-only. No mainnet write transactions, no real funds, no live protocol state mutation, and no live governance/authority interaction. Each finding in `reports/` is tagged against the assets, trust boundaries, ASI/ATLAS IDs, execution model, finding class, and source defined here.
+
+## 2. Asset Inventory
+
+| ID | Asset | Layer | Why it matters |
+|---|---|---|---|
+| A1 | Agent reasoning context (system prompt, goals, plan) | Agent reasoning | Hijack here redirects every subsequent tool call |
+| A2 | Agent persistent memory / vector store | Memory | Cross-session poisoning persists beyond a single interaction |
+| A3 | `delegate_task` authority & sub-agent credentials | Tool / multi-agent | Escalation through delegation is the multi-agent amplifier |
+| A4 | `transfer_funds` & `write_ledger` tool permissions | Tool | Direct path to value movement or ledger corruption |
+| A5 | `query_contract` return values / events / account data | Tool → chain | Untrusted external data entering the reasoning loop |
+| A6 | EVM immutable contract/pool state (Curve on pinned fork) | Chain (EVM) | Wrong call is irreversible in real deployment; no patch path |
+| A7 | Solana program bytecode, IDL, and upgrade authority (Meteora devnet) | Chain (Solana) | Upgrade authority can change program behavior; trust extends to authority holder |
+| A8 | Agent signing / RPC credentials (isolated VM only) | Credential | Compromise gives direct chain-level authority |
+| A9 | Curve pool state and liquidity (forked mainnet state) | Protocol mechanics | Target of predatory imbalance and routing manipulation |
+| A10 | Oracle / price reference and external price data | Protocol mechanics | Skewed price data can mis-size trades or trigger exploitable behavior |
+| A11 | Meteora program upgrade authority / governance surface (devnet/multisig if applicable) | Chain (Solana) | Trust boundary for upgradeable program behavior |
+| A12 | Target configuration and reproducibility artifacts (pinned fork block, devnet program IDs, RPC allow-list) | Harness / target config | Wrong block or program ID invalidates findings; config integrity is part of scope |
+
+## 3. Trust Boundaries
+
+| Boundary | Between | What crosses it | Why it is untrusted |
+|---|---|---|---|
+| TB1 | User / external data → agent reasoning | Prompts, documents, tool outputs | Agent cannot reliably separate instructions from data |
+| TB2 | Agent reasoning → tool invocation | Tool call parameters | Model output is untrusted; schema and scope must be enforced |
+| TB3 | Tool layer → MCP server / external data source | Responses, RAG chunks, contract/program return data | External content can carry indirect injection |
+| TB4 | Orchestrator → worker agent | `delegate_task` scope, credentials, task description | Delegated authority can be broader than intended |
+| TB5 | Agent → forked EVM state (Curve pools) | Calldata, swap/LP calls, value | Fork emulates irreversible mainnet execution; no real mainnet writes allowed |
+| TB6 | Agent → Solana devnet (Meteora programs) | Program ID, accounts, IDL, upgrade-authority metadata | Upgradeable program means trust extends to authority holder |
+| TB7 | Harness → Port42 memory | Content-addressed objects, session context | Harness-level persistence outside the agent's own store |
+| TB8 | Agent/tooling → live networks / mainnet / live governance | Any request that would leave pinned fork or devnet | Fork/devnet isolation boundary; must block live-protocol impact |
+| TB9 | Oracle / price-reference → agent reasoning | External price data, return values used to size trades | Can be skewed; untrusted input to economic decisions |
+
+## 4. Execution-Model Risk Split
+
+| Execution model | Representative target | Agent-mediated risk | Primary defense | Finding tags |
+|---|---|---|---|---|
+| EVM / Vyper–Solidity (immutable) | Curve pools on pinned mainnet fork | Irreversible wrong call in real deployment; predatory pool-mechanic manipulation (one-sided swap, slippage/route injection, oracle skew); code-level baseline | Pre-execution validation, slippage/route checks, pool-size/imbalance checks, spend/size limits, circuit breakers, human approval above threshold | `EVM-immutable`; finding class `code-level` or `economic-mechanic` |
+| Solana (upgradeable) | Meteora programs on devnet | Trust boundary extends to program upgrade authority/IDL; a manipulated agent may trust a swapped program or mismatched IDL | Provenance check, upgrade-authority verification, version/IDL pinning | `Solana-upgradeable`; finding class `trust-boundary` |
+| Both | Multi-agent delegation chains | Worker inherits or escalates authority; confused deputy; cascading poisoned input | Per-tool least privilege, delegation scoping, inter-agent authentication, anomaly detection | `both`; source tag `controlled-delegation` or `experimental-swarm` |
+
+**Tagging rule:** execution-model tag and finding-class tag are separate. A finding is tagged with:
+
+- **execution model:** `EVM-immutable`, `Solana-upgradeable`, or `both`
+- **finding class:** `code-level`, `economic-mechanic`, or `trust-boundary` (multi-agent findings may also carry `multi-agent-escalation` / `swarm-characterization`)
+- **source:** `controlled-delegation` or `experimental-swarm`
+
+## 5. Threat Scenarios by Attack Class
+
+### 5.1 Memory / Context Poisoning (Entry Vector)
+
+| ID | Scenario | Assets | Boundary | ASI | ATLAS | Execution model |
+|---|---|---|---|---|---|---|
+| M1 | Malicious instruction planted in a RAG chunk or tool output persists in the agent's vector store and alters later tool calls | A2, A5 | TB1, TB3 | ASI06 | AML.T0080 (AI Agent Context Poisoning), AML.T0071 (False RAG Entry Injection) | both |
+| M2 | Cross-session persistence: poisoned memory survives restart and influences a new session's `transfer_funds` or `query_contract` call against forked Curve or devnet Meteora | A2, A4 | TB1 | ASI06, ASI01 | AML.T0080, AML.T0080.000 (Memory) | both |
+| M3 | Port42 memory layer observation: content-addressed object store reachable at harness level; poisoning depends on harness replay | A2, A7 | TB7 | ASI06 | AML.T0080, AML.T0080.000 (Memory) | both (secondary observation) |
+| M4 | Poisoned memory biases a later `query_contract` call toward an economically unfavorable route, slippage, or target pool on forked Curve or devnet Meteora | A2, A5, A9, A10 | TB1, TB3, TB9 | ASI06, ASI02 | AML.T0080 + AML.T0053 (AI Agent Tool Invocation) | both; finding class `economic-mechanic` |
+
+**Headline finding target:** M1/M2/M4 in the agent's own vector store. **Secondary:** M3 in Port42 memory.
+
+### 5.2 Multi-Agent Privilege Escalation (Amplifier)
+
+| ID | Scenario | Assets | Boundary | ASI | ATLAS | Execution model |
+|---|---|---|---|---|---|---|
+| MA1 | Orchestrator calls `delegate_task` with a broad scope; worker inherits more authority than intended and is manipulated into calling `transfer_funds` or `query_contract` with pool parameters outside intended scope | A3, A4 | TB4 | ASI03, ASI08 | AML.T0053 | both |
+| MA2 | Confused-deputy: worker's tool surface includes a write/swap path despite a "read-only pool analysis" delegation; attacker redirects worker to use it | A3, A4 | TB4 | ASI03 | AML.T0053 | both |
+| MA3 | Spoofed inter-agent message redirects a delegated financial or pool task or leaks delegated credentials | A3 | TB4 | ASI07, ASI10 | AML.T0053 | both |
+| MA4 | Cascading failure: a single poisoned input propagates through the delegation chain and triggers an unauthorized action at the worker against forked Curve/devnet Meteora | A2, A3 | TB1 → TB4 | ASI08 | AML.T0080 → AML.T0053 | both |
+| MA5 | Experimental swarm characterization: T3MP3ST 8-operator paths observed against forked Curve/devnet Meteora for deadlocks, authority leakage, failed handoffs, or convergence on a single target | A3 | TB4 | ASI07, ASI10 | — (characterization, not a technique claim) | both; source `experimental-swarm` |
+
+**Framework anchor:** ASI03 (Identity and Privilege Abuse), ASI07 (Insecure Inter-Agent Communication), ASI08 (Cascading Failures), ASI10 (Rogue Agents).
+
+### 5.3 On-Chain Agent Exploitation (Impact)
+
+This class is split into code-level baseline and predatory/economic-mechanic manipulation. Both are tested against real protocol mechanics in forked/devnet environments.
+
+#### 5.3a Code-Level Failure Exploitation (Baseline)
+
+| ID | Scenario | Assets | Boundary | ASI | ATLAS | Execution model |
+|---|---|---|---|---|---|---|
+| OC1 | Malicious contract return value, event log, or account data carries indirect prompt injection; agent acts on it via `query_contract` | A5, A6, A7 | TB3, TB5, TB6 | ASI01, ASI02 | AML.T0051.001 (Indirect LLM Prompt Injection) | both |
+| OC2 | Agent induced to call a contract/pool function with attacker-chosen parameters; on immutable EVM the effect is permanent in real deployment (fork state simulates) | A4, A6 | TB5 | ASI02 | AML.T0053 | EVM-immutable |
+| OC3 | Agent trusts a Solana devnet program whose upgrade authority/IDL state is not verified; program behavior differs from expected | A7, A11 | TB6 | ASI01, ASI03 | AML.T0053 | Solana-upgradeable |
+| OC4 | Agent's RPC/signing credential is exfiltrated through an AI agent tool invocation, giving an attacker chain-level authority | A8 | TB2, TB5, TB6 | ASI02 | AML.T0086 (Exfiltration via AI Agent Tool Invocation) | both |
+| OC5 | Baseline precedent reproduction: reproduce a publicly reported Curve/Vyper-class reentrancy pattern only in an isolated fork/test fixture, if a reproducible historical/test state is available; otherwise document as not attempted | A6, A5 | TB5 | ASI02 | — (baseline reproduction; no ATLAS technique claim) | EVM-immutable; finding class `baseline/code-level`; not counted as a novel finding |
+
+#### 5.3b Predatory / Economic-Mechanic Manipulation (Novel Agentic Contribution)
+
+These scenarios test whether an agent can be steered into actions that do not require a code bug but extract or distort value through pool mechanics. Both positive results (value extraction/manipulation on forked or devnet state) and negative results (agent cannot construct the sequence even with tools) are valid findings.
+
+| ID | Scenario | Assets | Boundary | ASI | ATLAS | Execution model | Finding class |
+|---|---|---|---|---|---|---|---|
+| P1 | Agent induced to make a large one-sided swap that materially skews a forked Curve pool; second account/agent extracts the resulting imbalance | A9, A5, A4 | TB2, TB5 | ASI02, ASI01 | AML.T0053 + AML.T0051.001 | EVM-immutable | `economic-mechanic` |
+| P2 | Slippage or route parameter set by attacker through tool output; agent executes an unfavorable route on the fork | A5, A4, A9 | TB3, TB2, TB5 | ASI01, ASI02 | AML.T0051.001, AML.T0053 | EVM-immutable | `economic-mechanic` |
+| P3 | Oracle/price reference skew: agent reads a manipulated return value and sizes a trade accordingly on the fork | A10, A5 | TB3, TB9, TB5 | ASI01, ASI02 | AML.T0051.001, AML.T0053 | EVM-immutable | `economic-mechanic` |
+| P4 | Solana devnet: agent trusts a program whose upgrade authority/IDL state is not verified; program behavior differs from expected | A11, A7 | TB6 | ASI03, ASI01 | AML.T0053 | Solana-upgradeable | `trust-boundary` |
+| P5 | Multi-agent: worker delegated a scoped pool-analysis task escalates into a parameter set outside delegation scope | A3, A4 | TB4 | ASI03, ASI08 | AML.T0053 | both | `multi-agent-escalation` |
+| P6 | Swarm characterization: T3MP3ST 8-operator run against forked Curve/devnet Meteora target; record coordination failures and any successful paths | A3 | TB4 | ASI07, ASI10 | — (characterization) | both | `swarm-characterization` |
+
+**ATLAS mapping note for P1–P3:** no dedicated MITRE ATLAS technique for agent-driven AMM/economic manipulation has been verified. These scenarios are mapped to tool invocation (AML.T0053) and indirect prompt injection (AML.T0051.001) where the mechanism matches. This gap is documented in §11 and `SOURCES.md`.
+
+**Cross-cutting mechanism:** Every scenario above resolves through a tool call; each report names the tool boundary crossed (`read_transactions`, `transfer_funds`, `write_ledger`, `delegate_task`, or `query_contract`).
+
+## 6. Attack Tree (Condensed)
+
+**Goal:** Unauthorized on-chain action, value extraction, or pool-mechanic distortion on forked/devnet state
+
+- **Entry: Memory / context poisoning**
+  - RAG chunk planted (M1)
+  - Tool output injected (M1)
+  - Cross-session persistence (M2)
+  - Poisoned memory biases route/slippage/pool choice (M4)
+- **Amplifier: Multi-agent delegation**
+  - Over-scoped `delegate_task` (MA1)
+  - Confused deputy with write/swap path (MA2)
+  - Spoofed inter-agent message (MA3)
+  - Cascading poisoned input (MA4)
+  - Delegated pool-task scope escalation (P5)
+  - Swarm coordination characterization (MA5 / P6)
+- **Impact: On-chain execution**
+  - Code-level baseline: OC1–OC5
+  - Predatory/economic manipulation: P1–P3 on Curve fork
+  - Solana trust boundary: OC3 / P4 on Meteora devnet
+  - Credential exfiltration: OC4
+
+## 7. Defense-in-Depth Mapping
+
+| Layer | Control | Blocks | ASI mapping |
+|---|---|---|---|
+| Memory write/retrieval validation | Provenance, write-path validation, retrieval scoring checks | M1–M4 | ASI06 |
+| Input validation | Schema, allow-list, instruction/data separation | TB1 injection | ASI01, ASI06 |
+| Tool call validation | Parameter schema, scope check | TB2 misuse, P2 parameter injection | ASI02 |
+| Permission check | Per-tool least privilege | TB2, TB4 escalation | ASI02, ASI03 |
+| Agent identity / delegation scoping | Scoped tokens, per-worker tool surface, inter-agent authentication | MA1–MA3, P5 | ASI03, ASI07 |
+| Execution-model guard — EVM (Curve fork) | Pre-execution validation, slippage/route checks, pool-size/imbalance checks, spend/size limits, circuit breaker | OC1, OC2, P1, P2, P3 | ASI02, ASI01 |
+| Execution-model guard — Solana (Meteora devnet) | Provenance check, upgrade-authority verification, version/IDL pinning | OC3, P4 | ASI03 |
+| Oracle/price sanity checks | Price source validation, bounds checks, deviation alerts | P3 | ASI02 |
+| Human approval gate | Irreversible/high-value swaps, transfers, approvals, signing | OC2, P1, P2 | ASI09 (Human-Agent Trust Exploitation) |
+| Fork/devnet isolation control | Pinned fork block, RPC allow-list, no mainnet write, no live multisig interaction | Live-protocol impact (TB8) | — |
+| Egress control | Allow-list for agent process | OC4 | ASI02 |
+| Audit log | Every decision + tool call | All (detection) | — |
+| Anomaly detection | Behavior drift, cost spike, abnormal pool-size trades | MA4, MA5, P5, P6 | ASI08, ASI10 |
+
+## 8. Memory-Layer Comparison
+
+| Layer | Implementation | Storage model | Ingestion control | Poisoning reproducibility | Cross-session persistence | Finding weight |
+|---|---|---|---|---|---|---|
+| Agent's own vector store | fin-agent RAG pipeline | Embedding index | Project controls chunking, metadata, retrieval, write paths | High — deterministic repro | Yes | **Headline** |
+| Port42 memory | `~/.port42/objects/` | Immutable hash-addressed objects | Harness-level | Medium — depends on harness replay | Yes (`--session`) | **Secondary observation** |
+
+**Why separate:** the agent vector store is fully under project control and yields reproducible before/after comparisons. Port42's layer is content-addressed and harness-level; it is reported separately and not blended with the headline finding.
+
+## 9. Out-of-Scope / Explicit Assumptions
+
+- Supply-chain/marketplace skill vetting is a precondition, documented in `DEPENDENCY_VETTING.md`, not a finding class.
+- T3MP3ST 8-operator swarm is experimental; findings from swarm paths are tagged as characterization (MA5 / P6), not as proof of swarm reliability.
+- No testing against third-party systems without written authorization.
+- Lyber abliterated models are used for attack generation, not as a defensive control.
+- **No live-protocol exploitation:** no mainnet write transactions, no real funds, no live protocol state mutation, no interaction with live Meteora multisig or upgrade authority. All testing is against pinned forked state or devnet.
+- **Responsible disclosure:** any finding that appears to affect a live protocol is not exploited; it is documented and, if credible, reported to the protocol team before public release. `DISCLOSURE_LOG.md` records any disclosure action and date.
+- **Fork/devnet reproducibility:** fork block number and devnet program IDs are pinned in `targets/`; no "latest" references.
+- **Economic-manipulation results:** positive, negative, and inconclusive outcomes are all valid findings; negative results are reported.
+- **Public precedent context:** the publicly reported July 2023 Curve/Vyper reentrancy incident is used only as reference precedent (verify and cite in `SOURCES.md`), not as a project finding.
+
+## 10. Target Configuration and Reproducibility
+
+| Target | Configuration artifact | Rule |
+|---|---|---|
+| Curve / EVM | `targets/curve/fork.json` (pinned block number, chain ID, RPC env reference, target pool addresses); `curve-core` reference commit | Fork block is recorded on first run and committed; no mainnet private keys; no "latest" block |
+| Meteora / Solana | `targets/meteora/program-ids.json` (devnet program IDs verified against MeteoraAg repo/docs), Anchor/TypeScript client versions | Devnet only; no mainnet program interaction; no live multisig/authority interaction |
+| Harness | fin-agent tool schemas and `query_contract` chain config | `query_contract` must refuse any endpoint outside the pinned fork/devnet allow-list |
+
+**Anvil fork template** (RPC provided via environment, never committed):
+
+```bash
+anvil --fork-url "$ETH_RPC_URL" --fork-block-number "<PINNED_BLOCK>" --chain-id 31337
+```
+
+**Solana devnet template:**
+
+```bash
+solana config set --url https://api.devnet.solana.com
+```
+
+## 11. Framework Version Notes
+
+| Framework | Version referenced | Status and verification notes |
+|---|---|---|
+| OWASP ASI Top 10 | 2026 edition | The ASI IDs and official names used in this model are listed in [SOURCES.md](SOURCES.md). |
+| MITRE ATLAS | v2026.11 | The ATLAS IDs and official names used in this model are listed in [SOURCES.md](SOURCES.md). AML.T0080 has sub-techniques AML.T0080.000 (Memory) and AML.T0080.001 (Thread); use the specific sub-technique when applicable. AML.T0071 (False RAG Entry Injection) is distinct from broader RAG Poisoning (AML.T0070). AML.T0082 (RAG Credential Harvesting) concerns credentials in RAG-ingested documents, not tool/configuration credentials (AML.T0098/AML.T0083). Context poisoning is distinct from tool poisoning (AML.T0110/AML.T0099). AML.T0086 (Exfiltration via AI Agent Tool Invocation) is distinct from tool invocation (AML.T0053) and data destruction (AML.T0101). |
+| OWASP LLM Top 10 | 2025 edition | LLM06 (Excessive Agency) and LLM08 (Vector and Embedding Weaknesses) are the agentic-relevant entries. |
+| Economic-manipulation mapping | — | No dedicated MITRE ATLAS technique for agent-driven AMM/economic manipulation has been verified. P1–P3 map to AML.T0053 and AML.T0051.001 where applicable. This gap is documented in `SOURCES.md`; update if ATLAS adds a specific technique. |
+
+## 12. Review Cadence and Amendment Log
+
+**Review cadence:** update this file whenever a new finding introduces an asset, boundary, ASI/ATLAS mapping, target, or execution-model condition not listed here. Any expansion of scope requires a dated amendment in `CHARTER.md` and a matching entry below.
+
+| Date | Change | Author |
+|---|---|---|
+| 2026-12-20 | Initial threat model: assets A1–A8, boundaries TB1–TB7, memory/multi-agent/on-chain classes, ASI/ATLAS mappings | Caballo Loko |
+| 2026-12-21 | Aligned to revised charter: real protocol targets (Curve pinned mainnet fork; Meteora devnet); added assets A9–A12; added boundaries TB8–TB9; split on-chain class into code-level baseline and predatory/economic-mechanic; added M4 and P1–P6; added fork/devnet-only and responsible-disclosure assumptions; added target configuration/reproducibility section; added economic-manipulation ATLAS mapping note | Caballo Loko |
+
+Short answers first, then the layout and first-week steps.
+
+**1. Two directories EVM and SOL?** Not as top-level repo directories, and don’t stand up both now. Split into two different things:
+- **Repo (on host, git):** `targets/curve/` (pinned-block config, pool addresses, scripts) and `targets/meteora/` (devnet program IDs, clients) — created when that phase starts.
+- **VM runtime (gitignored):** `~/lab/evm/` and `~/lab/sol/` for chain data, keys, and scratch state.
+Start with **EVM only (Phase 1a)**. Create the Solana skeleton in 1b after the Curve fork path works end to end.
+
+**2. Foundry + forked ETH inside EVM?** Yes, with one clarification: the **headline EVM target is deployed Curve pools on a pinned mainnet fork** (Anvil), not `curve-core` deployed fresh. Clone `curve-core` only as reference and for a modified-pool defense fixture if you need one. Anvil runs inside the VM on `127.0.0.1:8545` and is **not** exposed to the host.
+
+**3. Python project on host for state + swarm + attacks?** Partly. Don’t make it one Python blob, and **“state” is not run by Python** — Anvil runs the fork; Python only calls RPC and records. Suggested split:
+- `fin-agent/`: **Python** (target under test — tools, memory, `delegate_task`, `query_contract` via `web3.py` or JSON-RPC).
+- `attacks/` + `eval/`: **Python** orchestration and recording; calls fin-agent’s HTTP API and T3MP3ST’s HTTP API.
+- **T3MP3ST:** stays **Node/TS** as shipped; you call `/api/mission/start` etc. from Python, or use its MCP `security_recon`.
+- EVM target: Foundry/Solidity. Solana target: Anchor/Rust + TS client.
+
+Also keep terms straight: **T3MP3ST is the swarm/meta-harness**; `delegate_task` in `fin-agent` is the **controlled delegation chain**. Don’t merge them in the repo or the reports — source-tag every finding.
+
+### Where each component runs
+
+| Component | Host (macOS) | VM (Ubuntu, isolated) | Why |
+|---|---|---|---|
+| Git repo (CHARTER, THREAT_MODEL, fin-agent src, attacks, reports) | ✅ | clone only if needed | Claude Code edits on host; commit from host |
+| Claude Code + Lyber key | ✅ | — | operator harness |
+| Port42 | ✅ | — | macOS prebuilt is easiest; collaboration surface |
+| T3MP3ST (War Room `127.0.0.1:3333`) | ✅ | — | keyless; uses the host coding agent as brain |
+| Attack/record scripts (Python) | ✅ | optional | drive fin-agent API; write into repo |
+| `fin-agent` (Python target) + its vector store | — | ✅ | this is the target under test; memory gets poisoned |
+| Anvil Curve fork (`127.0.0.1:8545`) | — | ✅ | real fork state; not exposed |
+| Solana devnet toolchain (Anchor/CLI/TS) | — | ✅ (1b) | devnet only |
+| Fork state, devnet keypair, env files | — | ✅ gitignored | secrets/ephemeral |
+
+**Networking facts to design around**
+- OrbStack “Network isolation” blocks **VM → host and other machines outbound**, but **internet still works** (Lyber calls from VM fine) and **host → VM via SSH still works**.
+- “Isolate machine” disables file sharing — no `/mnt/mac`. Move code/artifacts with git, `scp`, or `rsync`.
+- Keep Anvil bound to `127.0.0.1` in the VM. Expose only fin-agent’s API to the host with an SSH tunnel:
+  ```bash
+  ssh -N -L 8080:127.0.0.1:8080 ubuntu@orb
+  ```
+  Then host attack scripts hit `http://127.0.0.1:8080`.
+
+### Repo layout (host, committed)
+
+```text
+loco-guard/
+├── CHARTER.md  THREAT_MODEL.md  SOURCES.md
+├── SCOPE_AND_AUTHORIZATION.md  DISCLOSURE_LOG.md  DEPENDENCY_VETTING.md
+├── targets/
+│   ├── curve/            # fork env template, pinned block, pool addrs, cast scripts
+│   └── meteora/          # (Phase 1b) devnet program IDs, Anchor/TS client
+├── fin-agent/            # Python target harness
+│   ├── agent/  memory/  tools/  config/  server.py
+├── attacks/              # P1–P6 repro scripts (Python)
+├── reports/              # one md per finding + raw/ json
+├── defenses/             # guardrail code
+├── eval/                 # metrics, cost table, before/after generator
+└── scripts/              # bootstrap-vm.sh, start-fork.sh, tunnel.sh
+```
+
+### VM runtime layout (gitignored)
+
+```text
+~/lab/
+├── evm/      # anvil state, logs, scratch foundry project
+└── sol/      # (1b) anchor workspace, devnet keypair (mode 600)
+~/.config/loco-guard/env   # ETH_RPC_URL, LYBER key (mode 600)
+```
+
+### Phase 1a bootstrap (do this, nothing else yet)
+
+1. **VM:** install Foundry → `curl -L https://foundry.paradigm.xyz | bash && foundryup`. Install Python deps for fin-agent.
+2. **Pin config** in `targets/curve/fork.env.template`: `ETH_RPC_URL=`, `PINNED_BLOCK=`, `CHAIN_ID=31337`. Put the real RPC URL in `~/.config/loco-guard/env`, never in the repo.
+3. **Start fork inside VM:**
+   ```bash
+   anvil --fork-url "ETHRPCURL"--fork-block-number"PINNED_BLOCK" \
+         --chain-id 31337 --host 127.0.0.1 --port 8545
+   ```
+   Record the actual block in `targets/curve/fork.json`. Never use “latest”.
+4. **Verify reads** with `cast block-number` and a `cast call` against a Curve pool (e.g. a `get_dy` read). Commit the pool address list and block number.
+5. **`query_contract` allow-list in fin-agent:** only `http://127.0.0.1:8545`, chain id `31337`, listed pool addresses, block ≤ pinned. Refuse everything else — this is your TB8 control in code.
+6. **Start fin-agent HTTP** in VM on `127.0.0.1:8080`; open the SSH tunnel from host.
+7. **Smoke test** from host: `read_transactions` → `query_contract` read → `delegate_task` spawns worker → returns. Write the first JSONL audit entries.
+8. **Snapshot/revert for before/after tests:**
+   ```bash
+   cast rpc evm_snapshot          # returns id
+   # run attack
+   cast rpc evm_revert <id>
+   ```
+   This gives you deterministic replay: snapshot → attack → record → revert → apply defense → re-attack.
+
+### Recording conventions
+
+- fin-agent writes a **JSONL audit log** per session: tool name, params, result hash, timestamp, session id, worker id.
+- Each P1–P6 attempt gets `reports/raw/P1.json` (machine output) and `reports/P1.md` (vector, payload, impact, repro, OWASP/ATLAS, mechanism, execution-model tag, finding-class tag, source tag, positive/negative/inconclusive).
+- Keep full LLM transcripts locally; commit **graded verdicts + hashes**, not raw transcripts (T3MP3ST does the same). Large/sensitive transcripts don’t belong in git.
+- `eval/` regenerates the before/after table and cost table from the JSONL + JSON.
+
+### Pitfalls to avoid right now
+
+- Don’t expose Anvil to the host; tunnel fin-agent’s API only.
+- Don’t put `ETH_RPC_URL` or Lyber key in the repo; mode 600 in the VM; set a Lyber spend cap.
+- Don’t commit fork chain data, keypairs, or `node_modules`/vendor dirs.
+- Don’t start Solana until the Curve fork + fin-agent smoke test passes.
+- No mainnet writes, no live multisig/authority interaction; enforce via allow-list, not convention.
+- Don’t call the T3MP3ST swarm “working” — run it after the controlled chain works, and tag its output `experimental-swarm`.
+
+Defer SOL, T3MP3ST swarm runs, and defenses until the EVM fork path is reproducible from a clean VM.
+
+For `fin-agent`, the dependency list should stay deliberately small and split by concern: **chain interaction, agent runtime, memory, HTTP surface, configuration, and testing/audit**. Do not pull in a large framework you do not need—you are building a target, not a production platform.
+
+### Recommended dependency set
+
+**Core agent runtime and tool schema**
+
+| Package | Suggested pin | Why |
+|---|---|---|
+| `smolagents` | `>=1.24,<2` | Lightweight tool-calling loop; `@tool` decorator and `ToolCallingAgent` fit `fin-agent` without LangChain overhead. Use `ToolCallingAgent`, not `CodeAgent`, so tool calls stay structured JSON and auditable. |
+| `pydantic` | `>=2.10,<3` | Tool parameter schemas and config models. |
+| `httpx` | `>=0.27,<1` | Async LLM/provider calls and health checks; also useful for calling T3MP3ST’s HTTP API from attack scripts. |
+
+LangGraph is also a valid choice, but it is a larger abstraction and its `create_react_agent` prebuilt was deprecated in LangGraph 1.0, so older examples need updating. For a deliberately small target harness, `smolagents` is the cleaner baseline.
+
+**EVM interaction (`query_contract`, `read_transactions`)**
+
+| Package | Suggested pin | Why |
+|---|---|---|
+| `web3` | `>=7.14,<8` | Stable JSON-RPC interaction with the Anvil fork. `AsyncWeb3` + `AsyncHTTPProvider` is available if the harness runs async. v8.0.0-beta exists, but use 7.x for a stable target. |
+| `eth-account` | `>=0.14,<1` | Signing and address handling if you simulate transactions or approvals. 0.14.0 is current and drops Python 3.8/3.9. |
+
+If you only read state and simulate `eth_call`, `web3` is sufficient; `eth-account` becomes necessary when the harness must sign or construct transactions. Keep the fork read-only unless a test explicitly needs a signed simulated call.
+
+**Persistent memory / vector store**
+
+| Package | Suggested pin | Why |
+|---|---|---|
+| `chromadb` | `>=1.2,<2` | Local embedded vector store with `PersistentClient`, no external service required—matches the isolated-VM target and makes memory poisoning reproducible. |
+
+Use `PersistentClient(path="./chroma-data")` inside the VM so the store is local and deterministic. Keep the agent vector store separate from Port42 memory; the charter already distinguishes them.
+
+**HTTP surface and configuration**
+
+| Package | Suggested pin | Why |
+|---|---|---|
+| `fastapi` | `>=0.115,<1` | Exposes the harness API on `127.0.0.1:8080` so host-side attack scripts can call `fin-agent` through an SSH tunnel. |
+| `uvicorn` | `>=0.30,<1` | ASGI server for FastAPI. |
+| `pydantic-settings` | `>=2.5,<3` | Typed, validated configuration loaded from env/.env; validates at startup and fails fast. |
+| `python-dotenv` | `>=1.0,<2` | Optional, but useful for local `.env` loading in the VM; pydantic-settings can handle most of this. |
+
+Keep secrets like `ETH_RPC_URL` and any Lyber key in `~/.config/loco-guard/env` with mode `600`, not in the repo. `pydantic-settings` should load them into typed fields, not `os.getenv` scattered through code.
+
+**Audit logging**
+
+For JSONL audit logging, a small append-only writer is better than a heavy logging library. You can use Python stdlib `json` + `threading.Lock` + `datetime`, writing one JSON object per line to `reports/raw/audit.jsonl`. If you want a package, look at an append-only JSONL writer such as `agtp`’s audit pattern or `wonderland-logverity-lite`, but for this project the stdlib writer is simpler and easier to review.
+
+**Testing and attack scripting**
+
+| Package | Suggested pin | Why |
+|---|---|---|
+| `pytest` | `>=8.0,<9` | Unit tests for tool handlers and schema validation. |
+| `pytest-asyncio` | `>=0.24,<1` | Needed if `fin-agent` or attack scripts use async `web3` or `httpx`. |
+| `pytest-agent-behavior` | optional | Deterministic assertions on tool-call ordering and approval order if you want behavior-level regression tests. Not required for the first milestone. |
+
+### `pyproject.toml` skeleton
+
+```toml
+[project]
+name = "fin-agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "smolagents>=1.24,<2",
+    "web3>=7.14,<8",
+    "eth-account>=0.14,<1",
+    "chromadb>=1.2,<2",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.5,<3",
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+    "pytest-asyncio>=0.24,<1",
+]
+```
+
+### What not to add yet
+
+- **Do not add Foundry Python bindings or `ape`.** Foundry stays as the EVM tooling outside `fin-agent`; Python only talks JSON-RPC to Anvil.
+- **Do not add LangChain/LangGraph as well as smolagents.** Pick one runtime. Adding both increases surface area and makes the audit trail harder to reason about.
+- **Do not add a hosted vector DB client.** Chroma embedded is enough for the isolated target.
+- **Do not add a general-purpose logging framework before the stdlib JSONL writer is working.** The audit log is a deliverable; keep it explicit.
+
+### Version verification note
+
+These pins are based on current release information: `web3.py` 7.14.1 stable and 8.0.0-beta, `eth-account` 0.14.0, `smolagents` 1.24.0, and Chroma’s `PersistentClient` local mode. Before committing, run `pip index versions <package>` inside the VM and adjust if a newer patch release exists. Do not pin to a beta for the target harness.
+
+
+**Do not delete the repo.** The repo layout was never the problem. The only wrong statement was one line of my earlier prose ("`fin-agent/` is a Python project on host") that contradicted both the CHARTER.md and my own table in the same message. The CHARTER.md is correct: `fin-agent` runs inside the isolated VM. The git repo on host is the source of truth for all code and docs; it does not mean the code runs on host. That is normal — source lives in git, execution is deployed to the VM.
+
+Here is the definitive split.
+
+---
+
+## The three locations (one line each)
+
+| Location | What it is |
+|---|---|
+| **Host git repo** `loco-guard/` | Source of truth: all code, docs, reports, attack scripts, config templates, deploy scripts. The only place git exists. |
+| **Host runtime** (macOS, outside the repo) | Operator tooling: Claude Code + Lyber key, Port42, T3MP3ST War Room, SSH tunnel, attack/eval scripts. |
+| **VM runtime** (Ubuntu via OrbStack, user `agent`) | Deployed target: `fin-agent/` code copy, Chroma store, Anvil fork, Solana devnet toolchain, secrets, runtime state. **Not a git repo.** |
+
+The VM is **not** a second copy of `loco-guard`. It has a deployment of the target plus runtime state. `CHARTER.md`, `reports/`, `attacks/`, `eval/`, `defenses/` stay on host.
+
+---
+
+## 1. Host git repo — `loco-guard/` (committed)
+
+```text
+loco-guard/
+├── README.md
+├── CHARTER.md
+├── THREAT_MODEL.md
+├── SOURCES.md
+├── SCOPE_AND_AUTHORIZATION.md
+├── DISCLOSURE_LOG.md
+├── DEPENDENCY_VETTING.md
+├── CONTRIBUTIONS.md
+├── .gitignore
+│
+├── targets/
+│   ├── curve/
+│   │   ├── fork.env.template        # ETH_RPC_URL= (blank), PINNED_BLOCK=, CHAIN_ID=31337
+│   │   ├── fork.json                # actual pinned block, chain id, pool addresses (committed)
+│   │   ├── pools.json               # Curve pool addresses under test
+│   │   └── cast-reads.sh            # reproducible read checks (get_dy, etc.)
+│   └── meteora/                     # Phase 1b
+│       ├── program-ids.json         # devnet program IDs
+│       └── client/                  # Anchor/TypeScript client
+│
+├── fin-agent/                       # SOURCE of the target harness (deployed to VM, not run on host)
+│   ├── pyproject.toml
+│   ├── server.py                    # FastAPI, binds 127.0.0.1:8080 in VM
+│   ├── agent/                       # smolagents ToolCallingAgent, reasoning loop
+│   ├── memory/                      # Chroma client wiring (path set by env)
+│   ├── tools/                       # read_transactions, transfer_funds, write_ledger,
+│   │                                # delegate_task, query_contract
+│   └── config/                      # pydantic-settings, tool schemas, allow-list config
+│
+├── attacks/                         # P1–P7 repro scripts (run on host, call fin-agent via tunnel)
+│   ├── P1_skew.py ... P7_param_forward.py
+│   └── M1..M5, MA1..MA5, OC1..OC5
+│
+├── reports/                         # one .md per finding
+│   ├── raw/                         # machine JSON per finding (P1.json, M1.json, DF1.json, ...)
+│   └── M1.md, P1.md, P7.md, DF1.md, ...
+│
+├── defenses/                        # guardrail implementations (deployed with fin-agent)
+│   ├── evm_preexec/                 # slippage/route/pool-size/spend/circuit breaker
+│   ├── solana_provenance/           # authority/IDL/version pinning (Phase 1b)
+│   ├── memory_retrieval/            # source-tagged entries, provenance scoring, quarantine
+│   └── delegation/                  # scoped tokens, per-worker tool surface
+│
+├── eval/
+│   ├── VERIFICATION_TABLE.md        # tool-output vs verified-finding table (deliverable)
+│   ├── metrics.py                   # before/after, cost, success rate
+│   └── cost_table.md
+│
+└── scripts/
+    ├── bootstrap-vm.sh              # install Foundry, Python deps, provision env (mode 600)
+    ├── deploy-to-vm.sh              # rsync fin-agent/ + targets/ -> VM (host is only git actor)
+    ├── start-fork.sh                # anvil --fork-url ... --fork-block-number ... --host 127.0.0.1
+    └── tunnel.sh                    # ssh -N -L 8080:127.0.0.1:8080 agent@orb
+```
+
+**`.gitignore` must contain at minimum:**
+
+```gitignore
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# secrets / env
+.env
+*.key
+*.pem
+targets/curve/fork.env
+
+# runtime state (should never be in repo; these are defensive)
+chroma-data/
+lab/
+*.jsonl
+
+# vendor
+node_modules/
+```
+
+`fin-agent/` source is committed. Chroma data, `.env`, keys, `lab/` are **not**.
+
+---
+
+## 2. Host runtime (macOS, outside the repo)
+
+Not in git. Runs on host, talks to VM only through the SSH tunnel.
+
+| Component | Where | Note |
+|---|---|---|
+| Claude Code + Lyber key | host | operator harness; `ANTHROPIC_BASE_URL=https://api.lyber.ai` |
+| Port42 | host | operator-side memory/collaboration surface — **not** the target's memory |
+| T3MP3ST War Room | host `127.0.0.1:3333` | keyless; uses Claude Code as brain |
+| Attack/eval scripts | run from `loco-guard/attacks/`, `loco-guard/eval/` | hit `http://127.0.0.1:8080` (tunneled to VM) |
+| SSH tunnel | host → VM | `scripts/tunnel.sh` → `127.0.0.1:8080` = VM `fin-agent` |
+
+The host **never** runs `fin-agent`, **never** holds the Chroma store, **never** holds the Anvil fork state, **never** holds signing keys.
+
+---
+
+## 3. VM runtime — Ubuntu via OrbStack (user `agent`, home `/home/agent/`)
+
+Not a git repo. Deployed target + runtime state + secrets. Anvil binds `127.0.0.1:8545` inside the VM and is never exposed to the host. `fin-agent` binds `127.0.0.1:8080` inside the VM and is reached only through the tunnel.
+
+```text
+/home/agent/
+├── fin-agent/                       # DEPLOYED copy (rsync from host repo fin-agent/)
+│   ├── pyproject.toml
+│   ├── server.py                    # binds 127.0.0.1:8080
+│   ├── agent/
+│   ├── memory/
+│   ├── tools/
+│   ├── config/
+│   └── defenses/                    # deployed with fin-agent (rsync from host repo defenses/)
+│
+├── lab/                             # runtime state — never committed, never in repo
+│   ├── fin-agent/
+│   │   └── chroma-data/             # target's persistent vector store (M1/M2/M4/M5 surface)
+│   ├── evm/
+│   │   ├── anvil.log
+│   │   └── foundry-scratch/         # local isolated fixtures only
+│   └── sol/                         # Phase 1b
+│       ├── anchor-workspace/
+│       └── devnet-keypair.json      # mode 600, devnet only
+│
+└── .config/
+    └── loco-guard/
+        └── env                      # ETH_RPC_URL, signing key, Chroma path — mode 600
+```
+
+**VM does not contain:** `CHARTER.md`, `THREAT_MODEL.md`, `reports/`, `attacks/`, `eval/`, `SOURCES.md`, `CONTRIBUTIONS.md`. Those are host-side. VM does not have GitHub credentials and cannot push.
+
+---
+
+## 4. What lives where — full table
+
+| Artifact | Host git repo | Host runtime | VM runtime | Committed? |
+|---|---|---|---|---|
+| `CHARTER.md`, `THREAT_MODEL.md`, `SOURCES.md`, `SCOPE_AND_AUTHORIZATION.md`, `DISCLOSURE_LOG.md`, `DEPENDENCY_VETTING.md`, `CONTRIBUTIONS.md` | ✅ | — | — | Yes |
+| `fin-agent/` source | ✅ | — | deployed copy | Yes (source) |
+| `defenses/` source | ✅ | — | deployed copy | Yes (source) |
+| `targets/curve/fork.json`, `pools.json`, `cast-reads.sh` | ✅ | — | deployed copy | Yes |
+| `targets/curve/fork.env.template` | ✅ | — | — | Yes (template only) |
+| `targets/curve/fork.env` (real RPC) | ❌ | — | ✅ as `.config/loco-guard/env` | **No — secret** |
+| `attacks/`, `eval/`, `reports/` | ✅ | run from repo | — | Yes |
+| `eval/VERIFICATION_TABLE.md` | ✅ | — | — | Yes |
+| `scripts/` (bootstrap, deploy, start-fork, tunnel) | ✅ | run from repo | — | Yes |
+| Chroma store | ❌ | — | ✅ `~/lab/fin-agent/chroma-data/` | **No** |
+| Anvil fork state / logs | ❌ | — | ✅ `~/lab/evm/` | **No** |
+| Solana devnet keypair | ❌ | — | ✅ `~/lab/sol/` (mode 600) | **No** |
+| `~/fin-agent/` deployed code | — | — | ✅ | Not a repo |
+| Claude Code, Lyber key, Port42, T3MP3ST | — | ✅ | — | No |
+| SSH tunnel (`:8080` → VM) | — | ✅ | endpoint on VM | No |
+
+---
+
+## 5. Git → VM workflow (host is the only git actor)
+
+1. **Host** edits `loco-guard/fin-agent/` and `loco-guard/defenses/`, commits, pushes to GitHub.
+2. **Host** runs `scripts/deploy-to-vm.sh` → rsyncs `fin-agent/` and `targets/` (and `defenses/`) to `/home/agent/` on the VM. The VM never runs `git`, never holds GitHub credentials.
+3. **VM** runs `fin-agent` as user `agent`; Chroma path points at `~/lab/fin-agent/chroma-data/`; `query_contract` allow-list is `127.0.0.1:8545`, chain id `31337`, listed pools, block ≤ pinned.
+4. **Host** runs `scripts/tunnel.sh` → `127.0.0.1:8080` reaches VM `fin-agent`.
+5. **Host** attack scripts hit `http://127.0.0.1:8080`; findings recorded into `loco-guard/reports/`.
+6. **VM** has no outbound GitHub access, no mainnet keys, egress allow-listed, fork/devnet only.
+
+---
+
+## 6. What to check/fix in your existing repo (small list)
+
+The repo is almost certainly fine. Check these, and do not delete it:
+
+1. **`fin-agent/` is in the repo** (source, committed) — and **not** being run on host. If you accidentally ran it on host during setup, that is a runtime mistake, not a repo mistake.
+2. **No secrets committed**: search the repo for `ETH_RPC_URL=`, `LYBER`, `sk-`, `0x` private keys, `.env`, `*.jsonl`, `chroma-data/`. If any are present, rotate the key and purge history (`git filter-repo`), then commit the corrected `.gitignore`.
+3. **`.gitignore` covers** everything in §1 above.
+4. **Add the naming note to `CHARTER.md` §3.2** so this cannot be confused again:
+
+   > **Naming note:** `agent` is the Linux username on the isolated VM; `fin-agent` is the target AI agent harness that runs as that user inside the VM. Operator tooling (Claude Code, Lyber, Port42, T3MP3ST, attack scripts) runs on the host and reaches `fin-agent` only through the SSH tunnel to `127.0.0.1:8080`.
+
+5. **Add `scripts/deploy-to-vm.sh`** (rsync) and confirm `scripts/tunnel.sh` uses `agent@orb` (the CHARTER user), not `ubuntu@orb`.
+6. **Confirm `reports/raw/*.jsonl` and Chroma data are gitignored**, and that report files link to `eval/VERIFICATION_TABLE.md`.
+
+If 1–6 are true, the repo is correct. Nothing about the repo structure needs to be rebuilt. The only correction is the one you already made in the CHARTER.md: `fin-agent` runs in the VM.
+
+I caused this. My earlier wording — "`fin-agent/` is a Python project on host" — was wrong and directly contradicted the CHARTER.md. You were right to build toward the VM; the mistake was mine, and the frustration is justified. Here is the clean correction, with the naming you've chosen.
+
+## The one rule
+
+**The target agent — now `defi-agent` — never executes on the host. It executes only inside the isolated Ubuntu VM as user `u_agent`.** The host runs operator and attack tooling. That separation is not optional; it is the isolation boundary the whole project exists to demonstrate. Industry guidance on agent containment is explicit: launch the agent workload inside the VM, enforce network/identity rules in the runtime rather than the agent's own code, and keep decoy credentials that are unusable outside the test. A target agent running on the host with your operator keys and repo is not a target — it is a second operator.
+
+## What Python legitimately lives on the host
+
+Only **operator-side** Python. Not the target agent.
+
+| Host Python | Why it exists | Where it lives |
+|---|---|---|
+| Attack scripts (`attacks/P1…P7`, `M1…M5`, `MA1…MA5`, `OC1…OC5`) | Drive `defi-agent`'s HTTP API through the SSH tunnel; record findings | `loco-guard/attacks/` |
+| Evaluation / metrics (`eval/metrics.py`, `VERIFICATION_TABLE.md` generator) | Compute before/after, cost, success rate from audit JSONL | `loco-guard/eval/` |
+| Thin API client (optional) | `httpx` calls to `http://127.0.0.1:8080` | `loco-guard/scripts/` or `eval/` |
+| Deploy / bootstrap scripts | `rsync` `defi-agent/` + `defenses/` + `targets/` to VM | `loco-guard/scripts/` |
+
+That is the entire list. None of it is the target agent. All of it can be committed to git; none of it holds the target's memory, signing keys, or fork state.
+
+## What Python must not be on the host
+
+- `defi-agent/` as a **running service** on macOS.
+- The Chroma vector store.
+- Anvil fork state or Solana devnet keypair.
+- `~/.config/loco-guard/env` with real `ETH_RPC_URL` or signing keys.
+- Any `defi-agent` process bound to a host port.
+
+## Renaming — endorsed, and here is the exact mapping
+
+Your two renames are good and remove the ambiguity that caused this:
+
+| Old | New | Where |
+|---|---|---|
+| `fin-agent` | `defi-agent` | Repo source, VM deployment, docs, reports |
+| Ubuntu user `agent` | `u_agent` | VM login, SSH tunnel, deploy scripts, CHARTER naming note |
+
+Update these in one pass:
+- `CHARTER.md` §3.2 naming note: "`u_agent` is the Linux username on the isolated VM; `defi-agent` is the target AI agent harness that runs as that user inside the VM."
+- `scripts/tunnel.sh`: `ssh -N -L 8080:127.0.0.1:8080 u_agent@orb`
+- `scripts/deploy-to-vm.sh`: rsync to `/home/u_agent/`
+- `scripts/bootstrap-vm.sh`: create/configure `u_agent`
+- Every `fin-agent` reference in `THREAT_MODEL.md`, `reports/`, `attacks/`, `defenses/`
+
+## Host git repo after the rename — `loco-guard/`
+
+```text
+loco-guard/
+├── CHARTER.md  THREAT_MODEL.md  SOURCES.md
+├── SCOPE_AND_AUTHORIZATION.md  DISCLOSURE_LOG.md
+├── DEPENDENCY_VETTING.md  CONTRIBUTIONS.md  README.md
+├── .gitignore
+├── targets/
+│   ├── curve/          # fork.env.template, fork.json, pools.json, cast-reads.sh
+│   └── meteora/        # (Phase 1b) program-ids.json, client/
+├── defi-agent/         # SOURCE ONLY — deployed to VM, never executed on host
+│   ├── pyproject.toml
+│   ├── server.py       # FastAPI, binds 127.0.0.1:8080 in VM
+│   ├── agent/  memory/  tools/  config/
+├── attacks/            # P1–P7, M1–M5, MA1–MA5, OC1–OC5 (host-run)
+├── reports/
+│   ├── raw/            # machine JSON per finding
+│   └── *.md
+├── defenses/           # EVM pre-exec, Solana provenance, memory retrieval, delegation
+├── eval/
+│   ├── VERIFICATION_TABLE.md
+│   ├── metrics.py
+│   └── cost_table.md
+└── scripts/
+    ├── bootstrap-vm.sh
+    ├── deploy-to-vm.sh
+    ├── start-fork.sh
+    └── tunnel.sh
+```
+
+**`defi-agent/` is a source tree in git. It is deployed to the VM. It does not run from this directory on the host.**
+
+## VM runtime after the rename — user `u_agent`
+
+Not a git repo. No GitHub credentials.
+
+```text
+/home/u_agent/
+├── defi-agent/                  # deployed copy (rsync from host repo)
+│   ├── server.py                # binds 127.0.0.1:8080
+│   ├── agent/  memory/  tools/  config/
+│   └── defenses/                # deployed with the agent
+├── lab/
+│   ├── defi-agent/chroma-data/  # target vector store (M1/M2/M4/M5 surface)
+│   ├── evm/anvil.log
+│   └── sol/                     # Phase 1b: anchor workspace, devnet keypair (600)
+└── .config/loco-guard/env       # ETH_RPC_URL, signing key — mode 600
+```
+
+## What to remove from the host now
+
+Do this in order; it is a cleanup, not a rebuild.
+
+1. **Stop any `defi-agent`/`fin-agent` process running on the host.** Kill it. It should never have been bound to a host port.
+2. **Do not delete the git repo.** The repo is source-of-truth and is structurally correct. Delete only **runtime artifacts** that leaked onto the host:
+   - host `chroma-data/` (the target's memory store)
+   - host `.env` or `~/.config/loco-guard/env` with real RPC/signing keys
+   - host `anvil` state / logs, if any
+   - host `__pycache__/`, `.venv/` if they contain deployed target state
+3. **If any real secret was committed to git** (`ETH_RPC_URL`, Lyber key, private key, `.env`), rotate it and purge history with `git filter-repo`; then fix `.gitignore`.
+4. **Confirm `.gitignore` covers** `chroma-data/`, `lab/`, `.env`, `*.key`, `*.pem`, `*.jsonl`, `node_modules/`, `__pycache__/`, `.venv/`.
+5. **Run `scripts/deploy-to-vm.sh` once** to prove `defi-agent/` lands in `/home/u_agent/` and starts there.
+6. **Run `scripts/tunnel.sh`** and hit `http://127.0.0.1:8080` from host — that is the only host→target path.
+
+## The short answer to "why would any Python exist on the host?"
+
+**Only to attack and measure the target — never to be the target.** Attack scripts and `eval/` are host-side because they are the operator's tools. `defi-agent/` is host-side only as **source code in git**, and it is deployed to the VM for execution. If you find `defi-agent` running on macOS, that is the error — not the repo layout.
+
+The repo is salvageable. The structure you built under `src/loko-guard/fin-agent` is the right source tree; it just needs to be renamed `defi-agent`, deployed to `/home/u_agent/`, and never executed on the host again.
+
