@@ -16,6 +16,20 @@ EVM forks and Solana devnet targets.
 Operator tooling runs on the host. The target agent and its state must run only
 inside the isolated VM as user `u_agent`.
 
+## Operating model
+
+- **Port 42** (host GUI app) is the coordination + memory layer: agents organize
+  attacks and record findings in its persistent chats. It has **no connection to
+  the VM**.
+- **Lyber** conducts the attacks against the agent API over the SSH tunnel — the
+  single bridge from operator to target.
+- **T3MP3ST** is reference only; its swarm is unproven for DeFi and is not the
+  attacker.
+- Day to day: in the Port 42 app, use the **`loko-guard`** space and `@guard`.
+
+See [COORDINATION.md](COORDINATION.md) for the full model and the attack→record→
+refine→defend loop.
+
 ## Open the isolated target in VS Code
 
 Install the **Remote - SSH** extension, then connect to `u_agent@orb` and open

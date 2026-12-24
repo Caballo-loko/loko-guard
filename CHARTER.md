@@ -73,7 +73,7 @@ allow-list.
 
 **Secondary reference:** Damn Vulnerable DeFi (DvDeFi) challenges, used as ground-truth on-chain vulnerability patterns to map agent-driven contract interactions against. DvDeFi is a reference corpus, not the primary target.
 
-**Environment:** OrbStack isolated Ubuntu machine (`u_agent` user, passwordless sudo, network isolation on, SSH from host only). Attack tooling runs on host (Claude Code + Lyber + Port42); target tooling and forked/devnet interaction run inside the isolated VM. Fork block numbers, devnet program IDs, and RPC configuration are committed under `targets/` for reproducibility.
+**Environment:** OrbStack isolated Ubuntu machine (`u_agent` user, passwordless sudo, network isolation on, SSH from host only). Operator tooling runs on the host; target tooling and forked/devnet interaction run inside the isolated VM. **Lyber conducts the attacks** against the agent API over the tunnel; **Port 42** (with Claude Code companions) is the host-side coordination and memory layer and has no connection to the VM; **T3MP3ST** is reference only (its swarm is unproven for DeFi and is not the attacker). The full operating model is in [COORDINATION.md](COORDINATION.md). Fork block numbers, devnet program IDs, and RPC configuration are committed under `targets/` for reproducibility.
 
 **Hard environmental boundaries:**
 

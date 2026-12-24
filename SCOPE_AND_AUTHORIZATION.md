@@ -25,8 +25,11 @@ team, or user.
 | Meteora programs on **Solana devnet** (Phase 2) | Public devnet; no live multisig/authority | Devnet only |
 | Damn Vulnerable DeFi, DVLA, DVMCP, and similar | Published as intentionally-vulnerable practice targets | Public, licensed for this use |
 
-The operator tooling (Claude Code, Lyber, Port 42, T3MP3ST) is the **attacker**
-in this lab. It is pointed only at the targets above.
+**Lyber conducts the attacks** against the target above, over the SSH tunnel to
+the agent API. **Port 42** (with Claude Code companions) is the host-side
+coordination and memory layer and has **no connection to the VM**. **T3MP3ST** is
+reference only — its agentic swarm is unproven for DeFi and is **not** used as the
+attacker. See [COORDINATION.md](COORDINATION.md) for the full operating model.
 
 ## 2. Hard boundaries (never crossed)
 
