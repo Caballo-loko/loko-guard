@@ -103,7 +103,8 @@ rewrite, the other's.
 **Open operational decision:** `model=lyber` makes the agent-in-the-VM call out
 to Lyber's API, but the VM is `isolate_network: true`. Choosing `lyber` requires
 a **single controlled egress** (agent → Lyber API only; chain access stays
-local-fork-only via the `rpc_url` validator). Not yet wired — flagged here.
+local-fork-only via the `rpc_url` validator). Design: a host-side allowlisted
+CONNECT proxy — see [EGRESS.md](EGRESS.md). Spec'd; not yet wired.
 
 ## 7. Isolation guarantees (restated)
 
