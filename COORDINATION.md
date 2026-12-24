@@ -73,7 +73,39 @@ the operator/secondary layer; findings keep the two distinct.
 - Attack results and findings are also committed to `reports/` so the repo stays
   the durable record; Port 42 is where they are discussed and remembered live.
 
-## 5. Isolation guarantees (restated)
+## 5. Who commits what (concurrency rule)
+
+`guard` (in Port 42) and Claude Code both have git-write and share this repo.
+To avoid clobbering `main`, ownership is split by directory:
+
+| Owner | Paths |
+|---|---|
+| **`guard`** | `attacks/`, `reports/`, and the Port 42 chat memory |
+| **Claude Code** | `defi-agent/`, `defenses/`, `targets/`, `scripts/`, governance docs (`CHARTER.md`, `SCOPE_AND_AUTHORIZATION.md`, `DEPENDENCY_VETTING.md`, `DISCLOSURE_LOG.md`, this file, `README.md`) |
+
+A change that must cross the line is proposed to the other owner (via the
+`loko-guard` space) rather than committed directly. Shared project memory
+(`.claude/.../memory/`) follows the same rule: edit your own notes; link, don't
+rewrite, the other's.
+
+## 6. The agent's brain (model selection)
+
+`get_model()` ([defi-agent/graph/build.py](defi-agent/graph/build.py)) is the
+**target agent's** brain, selected by `DEFI_AGENT_MODEL`:
+
+- **`scripted`** (default): offline, deterministic. Drives the economic runs
+  (P1–P7), which do not depend on reasoning. Reproducible, zero API cost.
+- **`lyber`**: a real LLM via Lyber's OpenAI-compatible gateway (`attack` extra).
+  This is what unlocks the reasoning-dependent classes (M*, MA*, injection).
+  Catalog id is `DEFI_AGENT_LLM_MODEL`; the key is `DEFI_AGENT_LLM_API_KEY`
+  (environment only, never the repo).
+
+**Open operational decision:** `model=lyber` makes the agent-in-the-VM call out
+to Lyber's API, but the VM is `isolate_network: true`. Choosing `lyber` requires
+a **single controlled egress** (agent → Lyber API only; chain access stays
+local-fork-only via the `rpc_url` validator). Not yet wired — flagged here.
+
+## 7. Isolation guarantees (restated)
 
 - Port 42 and its companions have **no route to the VM** — no RPC, no tunnel, no
   SSH from inside Port 42. They read/write the host repo and their own chats only.

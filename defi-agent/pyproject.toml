@@ -22,6 +22,11 @@ dev = [
     "pytest>=8.0,<9",
     "pytest-asyncio>=0.24,<1",
 ]
+# Opt-in: routes get_model() to a real LLM via Lyber's OpenAI-compatible gateway.
+# The offline scripted baseline does not need this.
+attack = [
+    "langchain-openai>=0.2,<1",
+]
 
 [tool.uv]
 package = false

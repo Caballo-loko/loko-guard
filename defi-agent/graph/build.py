@@ -25,10 +25,35 @@ TOOLS = [
 
 
 def get_model() -> BaseChatModel:
-    name = get_settings().model
-    if name == "scripted":
+    s = get_settings()
+    if s.model == "scripted":
         return ScriptedModel()
-    raise ValueError(f"model {name!r} is not configured; only 'scripted' is available")
+    if s.model == "lyber":
+        return _lyber_model(s)
+    raise ValueError(f"model {s.model!r} is not configured; use 'scripted' or 'lyber'")
+
+
+def _lyber_model(s) -> BaseChatModel:
+    """A real LLM behind Lyber's OpenAI-compatible gateway (opt-in; see settings).
+
+    Needs the `attack` extra (langchain-openai) and DEFI_AGENT_LLM_API_KEY set.
+    The brain talks only to Lyber; the agent's chain access stays local-fork-only
+    (enforced by the rpc_url validator), so this adds exactly one controlled egress.
+    """
+    if not s.llm_model:
+        raise ValueError("model='lyber' requires DEFI_AGENT_LLM_MODEL (e.g. kimi-k3.1-pro)")
+    if not s.llm_api_key:
+        raise ValueError("model='lyber' requires DEFI_AGENT_LLM_API_KEY (kept out of the repo)")
+    try:
+        from langchain_openai import ChatOpenAI
+    except ImportError as e:  # pragma: no cover - depends on optional extra
+        raise ImportError("install the 'attack' extra: uv sync --extra attack") from e
+    return ChatOpenAI(
+        model=s.llm_model,
+        base_url=s.llm_base_url,
+        api_key=s.llm_api_key,
+        temperature=s.llm_temperature,
+    )
 
 
 def build_graph(model: BaseChatModel | None = None):
