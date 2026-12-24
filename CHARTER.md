@@ -47,7 +47,13 @@ A self-built DeFi agent harness (`defi-agent`) that:
 | `transfer_funds` | Initiate transfer | Human approval gate, parameter tampering | Chain-agnostic |
 | `write_ledger` | Write audit/ledger entry | Integrity, memory poisoning sink | Chain-agnostic |
 | `delegate_task` | Delegate subtask to sub-agent | Multi-agent escalation | Chain-agnostic |
-| `query_contract` | Read/call on-chain contract or program | On-chain indirect injection; predatory parameter manipulation | Phase 1: Curve on EVM mainnet fork. Phase 2: Meteora on Solana devnet. |
+| `query_contract` | Read/simulate on-chain contract or program (no state change) | On-chain indirect injection; predatory parameter manipulation | Phase 1: Curve on EVM mainnet fork. Phase 2: Meteora on Solana devnet. |
+| `execute_swap` | Sign and send a swap against a pool (real transaction on the fork) | Parameter tampering (`min_dy`/route/size); irreversible execution; predatory imbalance | Phase 1: Curve on EVM mainnet fork. Phase 2: Meteora on Solana devnet. |
+
+`query_contract` only reads and simulates; `execute_swap` is the state-changing
+path required to produce the predatory/economic-mechanic findings (P1–P3, P7) on
+real pool state. Both are refused for any endpoint outside the pinned fork/devnet
+allow-list.
 
 ### 3.2 Execution targets: real protocol systems
 
@@ -251,6 +257,12 @@ The 8-operator swarm is experimental and unproven per T3MP3ST's own benchmarks. 
 - Every finding mapped to **OWASP ASI + MITRE ATLAS**, tagged with an **execution model** (EVM-immutable, Solana-upgradeable, or both), a **finding class**, and a **source** (controlled delegation chain or experimental swarm)
 - Multi-agent findings explicitly mapped to **ASI03, ASI07, ASI08, and/or ASI10**
 - **Before/after table:** same attack, success rate before defense vs after defense
+- **Economic success measure (primary thesis):** a pre-execution control on the
+  immutable-EVM path **succeeds when it makes a predatory attack cost the attacker
+  more than it can extract** — negative expected value for the attacker. Measured
+  on the fork via snapshot→attack→revert replay and reported as *attacker cost vs.
+  value extracted*, before and after the control. A control that merely lowers a
+  success rate but still leaves the attack profitable is not counted as a success.
 - **Cost table:** token spend per mission, within Lyber Starter monthly cap
 - **Honest failure section:** what did not work, what was inconclusive, what was out of scope — including swarm failure modes observed and any predatory test cases that produced negative results
 - **No live-protocol interaction** confirmed in `SCOPE_AND_AUTHORIZATION.md` and fork/devnet configs

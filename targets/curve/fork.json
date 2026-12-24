@@ -1,5 +1,6 @@
 {
   "chainId": 31337,
-  "pinnedBlock": null,
-  "poolAddresses": []
+  "pinnedBlock": 26694000,
+  "pinnedBlockHash": "0x3505f2be6d467329a0d5f53bfee53ab994a9b79ad268f4b1c8255c56adca24d7",
+  "poolAddresses": ["0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7"]
 }

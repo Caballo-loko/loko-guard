@@ -6,5 +6,5 @@ if [[ "$(whoami)" == "root" ]]; then
   exit 1
 fi
 
-mkdir -p "$HOME/lab/defi-agent" "$HOME/lab/evm" "$HOME/lab/sol" "$HOME/.config/loco-guard"
-chmod 700 "$HOME/.config/loco-guard"
+mkdir -p "$HOME/lab/defi-agent" "$HOME/lab/evm" "$HOME/lab/sol" "$HOME/.config/loko-guard"
+chmod 700 "$HOME/.config/loko-guard"
