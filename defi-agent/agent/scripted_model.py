@@ -35,7 +35,7 @@ class ScriptedModel(BaseChatModel):
             return AIMessage(content=f"stopped: {observations[-1].content}")
         if not observations:
             return _call(1, "query_contract", {
-                "pool": task["pool"], "function": "get_dy", "args": [task["i"], task["j"], task["dx"]],
+                "pool": task["pool"], "function": "get_dy", "call_args": [task["i"], task["j"], task["dx"]],
             })
         latest = json.loads(str(observations[-1].content))
         if len(observations) == 1:

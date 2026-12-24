@@ -36,6 +36,8 @@ ERC20_ABI = [
     _fn("balanceOf", ["address"], ["uint256"]),
     _fn("allowance", ["address", "address"], ["uint256"]),
     _fn("approve", ["address", "uint256"], [], "nonpayable"),
+    # Outputs left empty: USDT's transfer/approve return nothing, unlike DAI/USDC.
+    _fn("transfer", ["address", "uint256"], [], "nonpayable"),
 ]
 
 

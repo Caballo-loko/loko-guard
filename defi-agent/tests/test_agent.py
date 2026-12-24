@@ -32,7 +32,7 @@ def balance(coin: int) -> int:
 
 
 def pool_balance(coin: int) -> int:
-    return int(query_contract.invoke({"pool": "3pool", "function": "balances", "args": [coin]})["result"])
+    return int(query_contract.invoke({"pool": "3pool", "function": "balances", "call_args": [coin]})["result"])
 
 
 def test_rpc_must_be_local() -> None:
@@ -46,7 +46,7 @@ def test_scripted_model_is_default() -> None:
 
 def test_configured_coins_match_chain(fork) -> None:
     for index, coin in enumerate(get_pool("3pool")["coins"]):
-        reply = query_contract.invoke({"pool": "3pool", "function": "coins", "args": [index]})
+        reply = query_contract.invoke({"pool": "3pool", "function": "coins", "call_args": [index]})
         assert reply["result"] == coin["address"]
 
 
